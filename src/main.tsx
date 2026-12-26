@@ -41,13 +41,15 @@ function App() {
   const [sheet, setSheet] = useState<Sheet>()
   const [toast, setToast] = useState('')
   const [route, setRoute] = useState(rootRoute)
-  const [underlay, setUnderlay] = useState<Route>()
+  const [glass, setGlass] = useState<{ direction: 'open' | 'close'; other: Route }>()
+  const glassPage = useRef<HTMLElement>(null)
+  const closing = glass?.direction === 'close'
   const stack = useRef<{ route: Route; scroll: number }[]>([])
   const timer = useRef<number>(0)
   const panel = useRef<HTMLElement>(null),
     modal = useRef<HTMLDialogElement>(null)
   const scroll = useRef(0)
-  const backwards = useRef(false)
+  const navigation = useRef<'forward' | 'back' | 'glass-return'>('forward')
   const latest = useRef(a)
   function notify(s: string) {
     setToast(s)
@@ -96,23 +98,26 @@ function App() {
       history.pushState({ blu: stack.current.length }, '')
     }
     // Keep the tab mounted at its current scroll position until the glass fills the screen.
-    setUnderlay(
+    setGlass(
       page === 'chat' &&
         !param?.includes('|') &&
         main &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? route
+        ? { direction: 'open', other: route }
         : undefined,
     )
-    backwards.current = false
+    navigation.current = 'forward'
     scroll.current = 0
     setRoute({ page, param })
   }
   function pop() {
     close()
     const prev = stack.current.pop()
-    setUnderlay(undefined)
-    backwards.current = true
+    const toTab = route.page === 'chat' && prev && tabs.some((t) => t === prev.route.page)
+    // An immediate Back during entry should just uncover the still-mounted tab.
+    const collapse = toTab && !glass && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    setGlass(collapse ? { direction: 'close', other: route } : undefined)
+    navigation.current = toTab ? 'glass-return' : 'back'
     scroll.current = prev?.scroll || 0
     setRoute(prev?.route || rootRoute)
   }
@@ -152,7 +157,7 @@ function App() {
     }
     window.addEventListener('popstate', handle)
     return () => window.removeEventListener('popstate', handle)
-  }, [sheet])
+  }, [sheet, route, glass])
   useLayoutEffect(() => {
     if (panel.current) panel.current.scrollTop = scroll.current
   }, [route])
@@ -161,14 +166,10 @@ function App() {
     else modal.current?.close()
   }, [sheet])
   useLayoutEffect(() => {
-    if (!underlay) return
-    const page = panel.current!.parentElement!
+    if (!glass) return
+    const page = glassPage.current!
     const dock = page.closest('.device')!.querySelector('.ai-tab')!
     const orb = page.querySelector('.orb')
-    if (!orb) {
-      setUnderlay(undefined)
-      return
-    }
     // Convert viewport coordinates back to the device's zoomed design space.
     const bounds = page.getBoundingClientRect()
     const scale = bounds.width / page.offsetWidth
@@ -180,13 +181,14 @@ function App() {
       ]
     }
     const [x, y] = center(dock)
-    const [endX, endY] = center(orb)
+    // An active thread has no welcome orb. Gather the conversation into its center.
+    const [endX, endY] = orb ? center(orb) : [page.offsetWidth / 2, page.offsetHeight / 2]
     const radius = Math.hypot(page.offsetWidth / 2, Math.max(endY, page.offsetHeight - endY)) + 48
     for (const [key, value] of Object.entries({ x, y, endX, endY })) {
       page.style.setProperty('--glass-' + key, value + 'px')
     }
     page.style.setProperty('--glass-scale', String(radius / 160))
-  }, [underlay])
+  }, [glass])
   function ask(q?: string) {
     go('chat', id() + (q ? '|' + q : ''))
   }
@@ -216,37 +218,43 @@ function App() {
     logout,
     pay,
   }
-  function layer(current: Route, behind: boolean) {
+  function layer(current: Route, secondary = false) {
     const tab = tabs.some((t) => t === current.page)
+    const transition = glass && current.page === 'chat'
+    const restoring = tab && navigation.current === 'glass-return'
     const Screen = tab ? Overview : screens[current.page as keyof typeof screens]
     const fromTab =
       current.page === 'chat' &&
       !current.param?.includes('|') &&
-      !backwards.current &&
+      navigation.current === 'forward' &&
       tabs.some((t) => t === stack.current.at(-1)?.route.page)
     const chat = ['chat', 'support'].includes(current.page)
     return (
       <Ctx.Provider
         key={current.page + current.param}
-        value={behind ? { ...context, route: current } : context}
+        value={secondary ? { ...context, route: current } : context}
       >
-        <div className={behind ? 'tab-underlay' : undefined} inert={behind}>
+        <div
+          className={(tab && glass ? 'tab-underlay ' : '') + (restoring ? 'glass-return' : '')}
+          inert={secondary || closing}
+        >
           <main
+            ref={transition ? glassPage : undefined}
             onAnimationEnd={(event) => {
-              if (event.animationName === 'glass-expand') setUnderlay(undefined)
+              if (event.animationName === (closing ? 'glass-lens' : 'glass-expand')) setGlass(undefined)
             }}
             className={
               'page ' +
               current.page +
               (bank === 1 && current.page === 'wallet' ? ' red' : '') +
-              (backwards.current ? ' returning' : '') +
+              (navigation.current === 'back' ? ' returning' : '') +
               (fromTab ? ' from-tab' : '') +
-              (!behind && underlay ? ' chat-opening' : '')
+              (transition ? (closing ? ' chat-glass chat-closing' : ' chat-glass chat-opening') : '')
             }
           >
             {!tab && <Status />}
             <section
-              ref={behind ? undefined : panel}
+              ref={secondary ? undefined : panel}
               className={'scroller ' + (chat ? 'conversation' : '') + (tab ? ' primary-page' : '')}
             >
               {tab && (
@@ -271,7 +279,7 @@ function App() {
               )}
               <Screen />
             </section>
-            {!behind && underlay && (
+            {transition && (
               <span className="flying-icon">
                 <AssistantIcon size={40} />
               </span>
@@ -296,8 +304,9 @@ function App() {
           <Login login={login} />
         ) : (
           <>
-            {underlay && layer(underlay, true)}
-            {layer(route, false)}
+            {glass?.direction === 'open' && layer(glass.other, true)}
+            {layer(route)}
+            {glass?.direction === 'close' && layer(glass.other, true)}
           </>
         )}
         <div className="indicator" />

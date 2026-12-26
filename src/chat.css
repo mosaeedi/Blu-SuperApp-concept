@@ -367,28 +367,29 @@
   animation: fade 390ms 90ms ease-in-out both;
 }
 .tab-underlay .ai-tab .assistant-icon,
-.chat-opening .orb .assistant-icon {
+.chat-glass .orb .assistant-icon {
   visibility: hidden;
 }
 .page.chat.from-tab {
   animation: none;
 }
-.page.chat.chat-opening {
+.page.chat.chat-glass {
   z-index: 4;
+  animation: none;
   overflow: hidden;
   background: transparent;
 }
 /* Scale one small lens. The chat surface fades over it without masking or
    filtering either full-screen page on every frame. */
-.chat-opening::before,
-.chat-opening::after {
+.chat-glass::before,
+.chat-glass::after {
   content: '';
   position: absolute;
   pointer-events: none;
   inset: 0;
   z-index: -1;
 }
-.chat-opening::before {
+.chat-glass::before {
   width: 320px;
   height: 320px;
   inset: -160px auto auto -160px;
@@ -401,11 +402,11 @@
   will-change: transform;
   animation: glass-lens 780ms both;
 }
-.chat-opening::after {
+.chat-glass::after {
   background: var(--chat-surface);
   animation: glass-expand 860ms both;
 }
-.chat-opening .flying-icon {
+.chat-glass .flying-icon {
   display: flex;
   margin: -20px;
   position: absolute;
@@ -417,7 +418,7 @@
   background: radial-gradient(white, transparent 70%);
   animation: glass-flight 680ms ease-in-out both;
 }
-.chat-opening .flying-icon .assistant-icon {
+.chat-glass .flying-icon .assistant-icon {
   animation: glass-bloom 570ms 110ms ease-in-out;
 }
 .chat-opening .conversation,
@@ -444,6 +445,44 @@
 }
 .chat-opening .welcome .prompts button:nth-child(3) {
   animation-delay: 584ms;
+}
+/* Reverse the lens and icon on a shorter timeline. The tab stays still
+   underneath, including its dock, until the icon has landed. */
+.glass-return .page,
+.glass-return .dock {
+  animation: none;
+}
+.glass-return.tab-underlay::after {
+  animation: fade 390ms 190ms ease-in-out reverse both;
+}
+.chat-closing::before {
+  animation: glass-lens 570ms 50ms ease-in-out reverse both;
+}
+.chat-closing::after {
+  animation: glass-expand 470ms ease-in-out reverse both;
+}
+.chat-closing .conversation,
+.chat-closing .status {
+  transform-origin: var(--glass-x) var(--glass-y);
+  animation: glass-gather 300ms cubic-bezier(0.35, 0, 0.6, 1) both;
+}
+.chat-closing .orb {
+  animation: fade 105ms ease-out reverse both;
+}
+.chat-closing .flying-icon {
+  animation: glass-flight 540ms 80ms ease-in-out reverse both;
+}
+.chat-closing .flying-icon .assistant-icon {
+  animation: glass-bloom 460ms 70ms ease-in-out reverse;
+}
+.chat-closing:not(:has(.orb)) .flying-icon .assistant-icon {
+  animation: glass-bloom 460ms 70ms ease-in-out reverse, fade 150ms ease-out both;
+}
+@keyframes glass-gather {
+  to {
+    opacity: 0;
+    transform: scale(0.64);
+  }
 }
 @keyframes glass-expand {
   0%,
