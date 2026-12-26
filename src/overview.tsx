@@ -110,7 +110,10 @@ export function Overview() {
           }
         </h1>
         <button className="gift" aria-label="بلوکلاب" onClick={() => go('club')}>
-          <Art name="gift" size={46} />
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcSet="./bluclub-gift-still.webp" />
+            <img src="./bluclub-gift.webp" width={46} height={46} alt="" draggable={false} />
+          </picture>
         </button>
       </header>
       {page === 'home' ? (

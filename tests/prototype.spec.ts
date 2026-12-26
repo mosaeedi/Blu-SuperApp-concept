@@ -148,6 +148,12 @@ test('subscriptions are confirmed in toman and debited in rial', async ({ page: 
 })
 test('club redemption and checkout', async ({ page: p }) => {
   await login(p)
+  const gift = button(p, 'بلوکلاب').locator('img')
+  await expect(gift).toHaveJSProperty('naturalWidth', 144)
+  await expect(gift).toHaveJSProperty('currentSrc', new URL('/bluclub-gift.webp', p.url()).href)
+  await p.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(gift).toHaveJSProperty('currentSrc', new URL('/bluclub-gift-still.webp', p.url()).href)
+  await p.emulateMedia({ reducedMotion: 'no-preference' })
   await click(p, 'بلوکلاب')
   await match(p, 'یک آیتم لمیز')
   await match(p, 'دریافت با')
