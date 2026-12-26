@@ -230,9 +230,11 @@ function App() {
       navigation.current === 'forward' &&
       tabs.some((t) => t === stack.current.at(-1)?.route.page)
     const chat = ['chat', 'support'].includes(current.page)
+    // Keep the dock mounted across tabs while each page gets its own transition and scroll state.
+    const pageKey = current.page + current.param
     return (
       <Ctx.Provider
-        key={current.page + current.param}
+        key={tab ? 'tabs' : pageKey}
         value={secondary ? { ...context, route: current } : context}
       >
         <div
@@ -240,6 +242,7 @@ function App() {
           inert={secondary || closing}
         >
           <main
+            key={pageKey}
             ref={transition ? glassPage : undefined}
             onAnimationEnd={(event) => {
               if (event.animationName === (closing ? 'glass-lens' : 'glass-expand')) setGlass(undefined)

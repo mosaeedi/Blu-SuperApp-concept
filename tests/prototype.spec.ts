@@ -79,6 +79,32 @@ test('transfer, filter, receipt, separate banks, overdraft', async ({ page: p })
   await click(p, 'تغییر کارت')
   await visible(p, '۷۲۰٬۴۵۰٬۰۰۰ ریال')
 })
+test('tab changes preserve the dock, AI button and continuous icon animation', async ({ page: p }) => {
+  await login(p)
+  const dock = p.locator('.dock')
+  await dock.evaluate((nav) => Promise.all(nav.getAnimations().map((a) => a.finished)))
+  const original = await dock.evaluateHandle((nav) => ({
+    nav,
+    tabs: nav.querySelector('.tabs'),
+    button: nav.querySelector('.ai-tab'),
+    breath: nav.querySelector('.assistant-icon')!.getAnimations()[0],
+  }))
+  const bounds = await dock.boundingBox()
+  for (const tab of ['کیف پول', 'سرمایه', 'روزمره', 'خانه']) {
+    await click(p, tab)
+    await expect(button(p, tab)).toHaveAttribute('aria-current', 'page')
+    await expect(p.locator('.tabs [aria-current]')).toHaveCount(1)
+    expect(await dock.evaluate((nav, prev) =>
+      nav === prev.nav &&
+      nav.querySelector('.tabs') === prev.tabs &&
+      nav.querySelector('.ai-tab') === prev.button &&
+      prev.breath instanceof CSSAnimation && prev.breath.animationName === 'breathe' &&
+      nav.querySelector('.assistant-icon')!.getAnimations()[0] === prev.breath &&
+      nav.getAnimations().length === 0, original)).toBe(true)
+    expect(await dock.boundingBox()).toEqual(bounds)
+  }
+  await original.dispose()
+})
 test('glass expands from the AI button and respects reduced motion', async ({ page: p }) => {
   await login(p)
   await p.locator('.home .scroller').evaluate((el) => (el.scrollTop = 90))
