@@ -49,6 +49,10 @@ function Typed({
   )
 }
 
+// Start near the assistant icon. Each light layer follows the same rounded perimeter.
+const perimeter =
+  'M329 2 H20 A18 18 0 0 0 2 20 V98 A18 18 0 0 0 20 116 H334 A18 18 0 0 0 352 98 V20 A18 18 0 0 0 334 2 Z'
+
 export function Banner({ title, body, cta, question }: Props) {
   const { ask } = useApp()
   const ref = useRef<HTMLButtonElement>(null)
@@ -92,13 +96,19 @@ export function Banner({ title, body, cta, question }: Props) {
       aria-label={[title, body, cta].join(' ')}
       onClick={() => ask(question)}
     >
-      <i
+      <svg
+        viewBox="0 0 354 118"
+        preserveAspectRatio="none"
         className="halo"
         aria-hidden="true"
         onAnimationEnd={(e) => {
           if (e.animationName === 'halo-orbit') setPhase('done')
         }}
-      />
+      >
+        <path d={perimeter} pathLength="1000" strokeDasharray="82 918" className="halo-haze" />
+        <path d={perimeter} pathLength="1000" strokeDasharray="46 954" className="halo-glow" />
+        <path d={perimeter} pathLength="1000" strokeDasharray="22 978" className="halo-glint" />
+      </svg>
       <b>
         <AssistantIcon size={18} />
         <Typed text={title} start={220} end={1650} phase={phase} />

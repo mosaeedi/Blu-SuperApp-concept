@@ -3,6 +3,7 @@
   flex-direction: column;
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   background: white;
   border-radius: 20px;
   color: #455a75;
@@ -68,18 +69,26 @@
   pointer-events: none;
   z-index: -1;
   opacity: 0;
-  top: 0;
-  left: 0;
-  width: 140px;
-  height: 46px;
-  offset-path: path(
-    'M329 1 H20 A19 19 0 0 0 1 20 V98 A19 19 0 0 0 20 117 H334 A19 19 0 0 0 353 98 V20 A19 19 0 0 0 334 1 Z'
-  );
-  offset-anchor: 80% 50%;
-  background:
-    radial-gradient(24px 2px at 76% 50%, #ffffffed, transparent),
-    radial-gradient(56px 8px at 69% 50%, #88cfff85, transparent),
-    radial-gradient(70px 23px at 50% 50%, #79bafa4d, transparent);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+}
+.halo-haze {
+  stroke: #78bafa66;
+  stroke-width: 13;
+  filter: blur(7px);
+}
+.halo-glow {
+  stroke: #81caff91;
+  stroke-width: 6;
+  filter: blur(3px);
+}
+.halo-glint {
+  stroke: #ffffffe0;
+  stroke-width: 1.5;
+  filter: blur(0.8px);
 }
 /* Reserve the complete RTL line, including the centered action, during typing. */
 .typed {
@@ -110,7 +119,10 @@
   animation: banner-fade 3090ms 330ms ease-in-out backwards;
 }
 .playing .halo {
-  animation: halo-orbit 4020ms cubic-bezier(0.333, 0.127, 0.667, 0.873) both;
+  animation: halo-orbit 4020ms both;
+}
+.playing .halo path {
+  animation: halo-trace 3580ms 80ms cubic-bezier(0.333, 0.127, 0.667, 0.873) both;
 }
 .playing .assistant-icon {
   animation: banner-pulse 1200ms;
@@ -163,22 +175,17 @@
   }
 }
 @keyframes halo-orbit {
-  0% {
+  0%,
+  100% {
     opacity: 0;
-    offset-distance: 0%;
-  }
-  2% {
-    offset-distance: 0%;
   }
   13%,
   78% {
     opacity: 1;
   }
-  91% {
-    offset-distance: 100%;
-  }
-  100% {
-    opacity: 0;
-    offset-distance: 100%;
+}
+@keyframes halo-trace {
+  to {
+    stroke-dashoffset: -1000;
   }
 }
