@@ -1,3 +1,4 @@
+import { animateHalo } from './halo'
 import { useEffect, useRef, useState } from 'react'
 import { Art, AssistantIcon, useApp } from './ui'
 
@@ -49,14 +50,14 @@ function Typed({
   )
 }
 
-// Start near the assistant icon. Each light layer follows the same rounded perimeter.
-const perimeter =
-  'M329 2 H20 A18 18 0 0 0 2 20 V98 A18 18 0 0 0 20 116 H334 A18 18 0 0 0 352 98 V20 A18 18 0 0 0 334 2 Z'
-
 export function Banner({ title, body, cta, question }: Props) {
   const { ask } = useApp()
+  const halo = useRef<HTMLCanvasElement>(null)
   const ref = useRef<HTMLButtonElement>(null)
   const [phase, setPhase] = useState<Phase>('waiting')
+  useEffect(() => {
+    if (phase === 'playing' && halo.current) return animateHalo(halo.current)
+  }, [phase])
   useEffect(() => {
     const card = ref.current!
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -96,19 +97,16 @@ export function Banner({ title, body, cta, question }: Props) {
       aria-label={[title, body, cta].join(' ')}
       onClick={() => ask(question)}
     >
-      <svg
-        viewBox="0 0 354 118"
-        preserveAspectRatio="none"
-        className="halo"
-        aria-hidden="true"
-        onAnimationEnd={(e) => {
-          if (e.animationName === 'halo-orbit') setPhase('done')
-        }}
-      >
-        <path d={perimeter} pathLength="1000" strokeDasharray="82 918" className="halo-haze" />
-        <path d={perimeter} pathLength="1000" strokeDasharray="46 954" className="halo-glow" />
-        <path d={perimeter} pathLength="1000" strokeDasharray="22 978" className="halo-glint" />
-      </svg>
+      {phase === 'playing' && (
+        <canvas
+          ref={halo}
+          width={708}
+          height={236}
+          className="halo"
+          aria-hidden="true"
+          onAnimationEnd={() => setPhase('done')}
+        />
+      )}
       <b>
         <AssistantIcon size={18} />
         <Typed text={title} start={220} end={1650} phase={phase} />
@@ -117,7 +115,7 @@ export function Banner({ title, body, cta, question }: Props) {
         <Typed text={body} start={220} end={2250} phase={phase} />
       </small>
       <span className="banner-action">
-        <Typed text={cta} start={1890} end={2660} phase={phase} />
+        <span>{cta}</span>
         <Art name="aiArrow" />
       </span>
     </button>

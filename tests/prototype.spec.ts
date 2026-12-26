@@ -287,6 +287,10 @@ test('main shortcut grids use the latest transparent Figma artwork and spacing',
     if (tab !== 'خانه') await click(p, tab)
     const icons = p.locator('.grid button > img')
     await expect(icons).toHaveCount(count)
+    // Wait for the tab transform to finish before comparing exact pixel dimensions.
+    await p.locator('.page').evaluate((page) =>
+      Promise.all(page.getAnimations().map((animation) => animation.finished)),
+    )
     const tiles = await icons.evaluateAll(async (images) =>
       Promise.all(
         images.map(async (node) => {
@@ -362,10 +366,21 @@ test('AI cards type together, overlap the action and settle without replaying on
     await card.scrollIntoViewIfNeeded()
     await expect(card.locator('b .typing')).toBeVisible()
     await expect(card.locator('small .typing')).toBeVisible()
-    await expect(card.locator('.banner-action .typing')).toBeVisible()
+    const action = card.locator('.banner-action')
+    await expect(card.locator('canvas.halo')).toBeVisible()
+    await expect(card).toHaveCSS('overflow', 'hidden')
+    await expect(action).toHaveCSS('opacity', '0')
+    await p.waitForFunction(() => {
+      const button = document.querySelector('.banner-action')
+      return button && Number(getComputedStyle(button).opacity) > 0.1
+    })
+    await expect(action.locator('.typed')).toHaveCount(0)
+    await expect(action.locator('img')).toHaveCSS('opacity', '1')
+    expect((await card.getAttribute('aria-label'))!.endsWith((await action.innerText()).trim())).toBe(true)
     await expect(card.locator('small .typing')).toBeVisible({ timeout: 300 })
     await expect(card).toHaveClass(/done/)
-    const lines = await card.locator('.typed').allTextContents()
+    await expect(card.locator('.halo')).toHaveCount(0)
+    const lines = await card.locator('.typed, .banner-action').allTextContents()
     expect(lines.join(' ')).toBe(await card.getAttribute('aria-label'))
     await p.locator('.primary-page').evaluate((el) => (el.scrollTop = el.scrollHeight))
     await card.scrollIntoViewIfNeeded()

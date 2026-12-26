@@ -72,25 +72,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  fill: none;
-  stroke-linecap: round;
 }
-.halo-haze {
-  stroke: #78bafa66;
-  stroke-width: 13;
-  filter: blur(7px);
-}
-.halo-glow {
-  stroke: #81caff91;
-  stroke-width: 6;
-  filter: blur(3px);
-}
-.halo-glint {
-  stroke: #ffffffe0;
-  stroke-width: 1.5;
-  filter: blur(0.8px);
-}
-/* Reserve the complete RTL line, including the centered action, during typing. */
+/* Reserve the complete RTL line during typing. */
 .typed {
   display: grid;
   text-align: right;
@@ -121,17 +104,11 @@
 .playing .halo {
   animation: halo-orbit 4020ms both;
 }
-.playing .halo path {
-  animation: halo-trace 3580ms 80ms cubic-bezier(0.333, 0.127, 0.667, 0.873) both;
-}
 .playing .assistant-icon {
   animation: banner-pulse 1200ms;
 }
 .playing .banner-action {
-  animation: banner-enter 360ms 1650ms backwards;
-}
-.playing .banner-action img {
-  animation: banner-enter 235ms 2660ms backwards;
+  animation: banner-enter 520ms 1650ms cubic-bezier(0.333, 0, 0.667, 1) backwards;
 }
 .playing .banner-action::before {
   position: absolute;
@@ -147,7 +124,7 @@
   );
   animation: banner-shine 1890ms 2300ms both;
 }
-.banner-action .typed {
+.banner-action > * {
   position: relative;
 }
 @keyframes banner-shine {
@@ -161,7 +138,7 @@
 @keyframes banner-enter {
   from {
     opacity: 0;
-    transform: translateY(5px) scale(0.93);
+    transform: translateY(6px) scaleX(0.983);
   }
 }
 @keyframes banner-fade {
@@ -179,13 +156,8 @@
   100% {
     opacity: 0;
   }
-  13%,
-  78% {
+  12.54%,
+  78.36% {
     opacity: 1;
-  }
-}
-@keyframes halo-trace {
-  to {
-    stroke-dashoffset: -1000;
   }
 }
