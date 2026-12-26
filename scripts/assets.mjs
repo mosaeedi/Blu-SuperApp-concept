@@ -8,6 +8,25 @@ const folder = 'design/figma'
 const out = 'public/art'
 await mkdir(out, { recursive: true })
 const art = {}
+// Keep existing action IDs and saved shortcuts while sharing the latest Figma artwork.
+const shared = {
+  b: 'bluBank',
+  send: 'transfer',
+  bills: 'bill',
+  receipts: 'chequeBook',
+  moreHome: 'moreDots',
+  moreShop: 'moreDots',
+  moreWallet: 'walletDots',
+  outgoing: 'transfer',
+  activityTransfer: 'transfer',
+  activityGrocery: 'store',
+  historyShop: 'store',
+  incoming: 'refund',
+  activityCash: 'refund',
+  cashback: 'refund',
+  offerPhone: 'phone',
+  offerMac: 'laptop',
+}
 const wide = new Set(
   'birthday coins billReward invitation plusCards metalCard plus premium tiers metal loginWallet loginCode loginSuccess'.split(' '),
 )
@@ -15,6 +34,7 @@ const medium = new Set('hotel coffee filimo cinema crown iphone mac'.split(' '))
 for (const file of (await readdir(folder)).sort()) {
   const { name, ext } = parse(file)
   if (!['.svg', '.png'].includes(ext)) continue
+  if (Object.hasOwn(shared, name)) continue
   const src = folder + '/' + file
   const dest = out + '/' + name + (ext === '.png' ? '.webp' : ext)
   art[name] = './' + dest.slice(7)
@@ -28,5 +48,9 @@ for (const file of (await readdir(folder)).sort()) {
       .resize({ width: wide.has(name) ? 1200 : medium.has(name) ? 600 : 300, withoutEnlargement: true })
       .webp({ lossless: true, effort: 3 })
       .toFile(dest)
+}
+for (const [action, source] of Object.entries(shared)) {
+  if (!art[source]) throw Error('Missing artwork: ' + source)
+  art[action] = art[source]
 }
 await writeFile('src/art.json', JSON.stringify(art, null, 2) + '\n')

@@ -486,8 +486,7 @@ textarea::placeholder {
 .ai-tab .assistant-icon {
   animation: breathe 4s ease-in-out infinite;
 }
-.mini-logo,
-.blu-logo {
+.mini-logo {
   background: linear-gradient(141deg, #79cdff 10%, #2b8ce8 45%, #1a5ab1 88%);
   box-shadow: 0 1px 3px #124d9421;
   display: grid;
@@ -495,11 +494,6 @@ textarea::placeholder {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-}
-.blu-logo {
-  width: 60px;
-  height: 60px;
-  border-radius: 16px;
 }
 .ai-banner {
   display: flex;

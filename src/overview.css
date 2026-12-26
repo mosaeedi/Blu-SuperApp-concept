@@ -168,15 +168,23 @@
   align-items: center;
   flex-direction: column;
   gap: 8px;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 500;
   line-height: 16px;
   color: #1b365d;
   position: relative;
   white-space: nowrap;
 }
 .grid button img {
-  border-radius: 20px;
+  border-radius: 16px;
+  background: #f4f5f7;
+}
+.grid button .more-dots {
+  border-radius: 50%;
+}
+.grid button .blu-logo {
+  background: transparent;
+  box-shadow: 0 1px 3px #124d9421;
 }
 
 .brands img[src$='kalana.webp'] {
@@ -232,6 +240,15 @@
   top: 0;
   font-style: normal;
   border: 1px solid white;
+}
+.grid em {
+  top: -2px;
+  left: 1px;
+  height: 13px;
+  line-height: 13px;
+  border: none;
+  padding: 0 4px;
+  background: linear-gradient(#ff91a6, #f35e7b);
 }
 .promo {
   display: flex;
@@ -466,19 +483,7 @@
   bottom: -15px;
 }
 .wallet .grid {
-  grid-template-columns: repeat(4, 76px);
   row-gap: 24px;
-}
-.wallet .grid button > img {
-  width: 60px;
-  height: 60px;
-  border-radius: 16px;
-}
-.wallet .grid .blu-logo img {
-  border-radius: 0;
-}
-.wallet .grid button {
-  font-weight: 500;
 }
 .tx-list .row {
   min-height: 64px;
@@ -518,11 +523,6 @@
   left: 222.6px;
   top: 134.6px;
   transform: rotate(90.44deg);
-}
-.wallet .grid button > img,
-.everyday .grid button > img {
-  background: #f4f5f7;
-  border-radius: 16px;
 }
 .tx-list .row > img {
   background: #f1f5fe;
@@ -678,11 +678,8 @@
   padding: 0 14px;
   font-size: 11px;
 }
-.everyday .grid button {
-  gap: 7px;
-}
 .everyday .grid {
-  row-gap: 16px;
+  row-gap: 14px;
 }
 .everyday .content > .row {
   height: 62px;

@@ -276,6 +276,45 @@ test('search offers from chat and resume the conversation', async ({ page: p }) 
   await match(p, 'برگشت پول پیشنهادهای بلومارکت چقدره؟')
   await visible(p, 'الان موجودی من چقدره؟')
 })
+test('main shortcut grids use the latest transparent Figma artwork and spacing', async ({ page: p }) => {
+  await login(p)
+  const assets = new Set<string>()
+  for (const [tab, count] of [
+    ['خانه', 4],
+    ['کیف پول', 12],
+    ['روزمره', 12],
+  ] as const) {
+    if (tab !== 'خانه') await click(p, tab)
+    const icons = p.locator('.grid button > img')
+    await expect(icons).toHaveCount(count)
+    const tiles = await icons.evaluateAll(async (images) =>
+      Promise.all(
+        images.map(async (node) => {
+          const image = node as HTMLImageElement
+          await image.decode()
+          const style = getComputedStyle(image.parentElement!)
+          const rect = image.getBoundingClientRect()
+          return {
+            src: image.currentSrc,
+            x: rect.x,
+            y: rect.y,
+            width: rect.width,
+            height: rect.height,
+            resolution: image.naturalWidth,
+            font: style.fontSize,
+            weight: style.fontWeight,
+          }
+        }),
+      ),
+    )
+    for (const [i, tile] of tiles.entries()) {
+      assets.add(tile.src)
+      expect(tile).toMatchObject({ width: 60, height: 60, resolution: 240, font: '10px', weight: '500' })
+      if (i % 4) expect(tiles[i - 1].x - tile.x).toBeCloseTo(92)
+    }
+  }
+  expect(assets.size).toBe(24)
+})
 test('valid data and locally served assets', async ({ page: p }) => {
   const assets: Record<string, string> = JSON.parse(readFileSync('src/art.json', 'utf8'))
   const failed = await p.evaluate(async (urls) => {

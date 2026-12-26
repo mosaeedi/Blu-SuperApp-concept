@@ -75,13 +75,11 @@ export function Grid({
     <div className="grid">
       {items.map((key) => (
         <button key={key} onClick={() => select(key)}>
-          {key === 'b' ? (
-            <span className="blu-logo">
-              <Art name="b" />
-            </span>
-          ) : (
-            <Art name={key} size={68} />
-          )}
+          <Art
+            name={key}
+            size={60}
+            className={key.startsWith('more') ? 'more-dots' : key === 'b' ? 'blu-logo' : ''}
+          />
           {badges[key] && <em>{badges[key]}</em>}
           {labels[key]}
         </button>
