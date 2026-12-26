@@ -9,7 +9,7 @@ const out = 'public/art'
 await mkdir(out, { recursive: true })
 const art = {}
 const wide = new Set(
-  'birthday coins billReward invitation plusCards metalCard plus premium tiers metal'.split(' '),
+  'birthday coins billReward invitation plusCards metalCard plus premium tiers metal loginWallet loginCode loginSuccess'.split(' '),
 )
 const medium = new Set('hotel coffee filimo cinema crown iphone mac'.split(' '))
 for (const file of (await readdir(folder)).sort()) {

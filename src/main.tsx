@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/vazirmatn'
-import { digits, fa, lookup, storageKey, record, id, type Account } from './model'
+import { lookup, storageKey, record, id, type Account } from './model'
 import { Art, Status, Ctx, tabs, Dock, type AppState, type Sheet, type Route } from './ui'
 import { Overview } from './overview'
 import { Activity, Order, Details } from './payments'
@@ -12,141 +12,7 @@ import './overview.css'
 import './details.css'
 import './chat.css'
 
-function Login({ login }: { login: (n: string) => void }) {
-  const [phone, setPhone] = useState(''),
-    [otp, setOtp] = useState(''),
-    [sent, setSent] = useState(false),
-    [error, setError] = useState(false),
-    [seconds, setSeconds] = useState(0)
-  const input = useRef<HTMLInputElement>(null)
-  useEffect(() => {
-    if (sent && seconds) {
-      const t = setTimeout(() => setSeconds(seconds - 1), 1000)
-      return () => clearTimeout(t)
-    }
-  }, [sent, seconds])
-  function send() {
-    setSent(true)
-    setError(false)
-    setOtp('')
-    setSeconds(60)
-    input.current?.focus()
-  }
-  function verify(value: string) {
-    if (value === '111111') login(digits(phone))
-    else {
-      setError(true)
-      setOtp('')
-      input.current?.focus()
-    }
-  }
-  function edit() {
-    setSent(false)
-    setError(false)
-    setOtp('')
-  }
-  return (
-    <div className="login scroller">
-      <Status light />
-      <div className="login-head">
-        <Art name="logo" />
-        {sent && (
-          <button className="circle" aria-label="بازگشت" onClick={edit}>
-            <Art name="back" />
-          </button>
-        )}
-      </div>
-      <div className="welcome-art">
-        <Art name="portfolioPlot" />
-        {sent ? (
-          <Art name="cheque" className="float-card" />
-        ) : (
-          <div className="intro-stack">
-            <div className="intro-back" />
-            <div className="intro-front">
-              <Art name="logo" />
-              <Art name="lovely" />
-              <Art name="assistant" />
-            </div>
-          </div>
-        )}
-      </div>
-      <form
-        key={String(sent)}
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (sent && otp.length === 6) verify(otp)
-          else if (!sent && digits(phone)) send()
-        }}
-      >
-        <h1>{sent ? 'کد تأیید رو وارد کن' : 'به بلو خوش اومدی'}</h1>
-        {sent ? (
-          <>
-            <p>
-              برای ورود با شماره <b dir="ltr">{fa(phone)}</b>{' '}
-              <button type="button" className="link" onClick={edit}>
-                ویرایش
-              </button>
-            </p>
-            <label className={'otp ' + (error ? 'error' : '')} dir="ltr">
-              {Array.from({ length: 6 }, (_, i) => (
-                <span key={i} className={i === otp.length ? 'next' : ''}>
-                  {fa(otp[i] || '')}
-                </span>
-              ))}
-              <input
-                aria-label="کد تأیید"
-                autoFocus
-                ref={input}
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                value={otp}
-                onChange={(e) => {
-                  const code = digits(e.target.value).slice(0, 6)
-                  setError(false)
-                  setOtp(code)
-                  if (code.length === 6) verify(code)
-                }}
-              />
-            </label>
-            {error ? (
-              <p role="alert">کد اشتباهه. دوباره امتحان کن.</p>
-            ) : (
-              <p>
-                کد ورود آزمایشی <strong dir="ltr">111111</strong>
-              </p>
-            )}
-            <button type="button" className="link resend" disabled={seconds > 0} onClick={send}>
-              ارسال مجدد کد {seconds > 0 && 'تا ' + fa(seconds) + ' ثانیه دیگر'}
-            </button>
-          </>
-        ) : (
-          <>
-            <p>برای ورود یا ثبت‌نام، شماره موبایلت رو وارد کن.</p>
-            <label className="field">
-              شماره موبایل
-              <input
-                type="tel"
-                dir="ltr"
-                autoComplete="off"
-                placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value.replace(/[^\d٠-٩۰-۹+ ()-]/g, '').slice(0, 28))}
-              />
-            </label>
-            <small>
-              نسخه نمایشی · با هر شماره‌ای امتحان کن. پیامکی فرستاده نمی‌شه و همه‌چیز روی همین دستگاه
-              می‌مونه.
-            </small>
-          </>
-        )}
-        <button className="primary" disabled={sent ? otp.length !== 6 : !digits(phone)}>
-          {sent ? 'ورود به بلو' : 'دریافت کد تأیید'}
-        </button>
-      </form>
-    </div>
-  )
-}
+import { Login } from './login'
 
 const rootRoute: Route = { page: 'home' }
 const screens = {

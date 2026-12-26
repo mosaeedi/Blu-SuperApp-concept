@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the Network URL printed by Vite on a phone connected to the same Wi-Fi. Enter any example phone number and use **111111** as the verification code. English, Persian and Arabic numerals work. The prototype sends no SMS and uses no banking or AI service. Use fictional information only. Anyone using the same browser and number can reopen that demo account.
+Open the Network URL printed by Vite on a phone connected to the same Wi-Fi. Enter any example phone number and use **111111** as the verification code. Tap تأیید و ورود and then ورود به بلو. The code expires after 45 seconds. Tap ارسال مجدد کد to restart the timer. English, Persian and Arabic numerals work. The prototype sends no SMS and uses no banking or AI service. Use fictional information only. Anyone using the same browser and number can reopen that demo account.
 
 * Swipe the home story to see the cheque reminder. Tap the gift for BluClub or the avatar for settings and plans.
 * Switch bank cards in the wallet, transfer money, pay a bill and open the new receipt. The two balances change independently.

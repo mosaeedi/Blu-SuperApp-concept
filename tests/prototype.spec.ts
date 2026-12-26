@@ -11,9 +11,12 @@ async function login(p: Page, phone = '09120000123', wrong = false) {
   const otp = p.getByLabel('کد تأیید')
   if (wrong) {
     await otp.fill('000000')
+    await click(p, 'تأیید و ورود')
     await expect(p.getByRole('alert')).toBeVisible()
   }
   await otp.fill('۱۱۱۱۱۱')
+  await click(p, 'تأیید و ورود')
+  await click(p, 'ورود به بلو')
   await expect(p.locator('.home')).toBeVisible()
 }
 async function say(p: Page, msg: string) {
@@ -241,4 +244,21 @@ test('valid data and locally served assets', async ({ page: p }) => {
     return result.filter(Boolean)
   }, Object.values(assets))
   expect(failed).toEqual([])
+})
+test('edit phone, expire, resend and enter the verified account', async ({ page: p }) => {
+  await p.clock.install()
+  await p.locator('[type=tel]').fill('1234')
+  await click(p, 'دریافت کد تأیید')
+  await click(p, 'ویرایش شماره')
+  await p.locator('[type=tel]').fill('9876')
+  await click(p, 'دریافت کد تأیید')
+  await visible(p, '۹۸۷۶')
+  await p.clock.fastForward(46000)
+  await click(p, 'ارسال مجدد کد')
+  await p.getByLabel('کد تأیید').fill('111111')
+  await click(p, 'تأیید و ورود')
+  await visible(p, 'خوش اومدی!')
+  await expect(p.locator('.login-art')).toHaveCount(1)
+  await click(p, 'ورود به بلو')
+  await expect(p.locator('.home')).toBeVisible()
 })
