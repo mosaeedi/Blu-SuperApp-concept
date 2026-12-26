@@ -1,0 +1,40 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32.6164" height="33.526" viewBox="0 0 32.6164 33.526" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Blu Assistant / Petal mark">
+<ellipse id="Ellipse 4" cx="14.1163" cy="15.0259" rx="5.5" ry="12.3853" transform="rotate(-41.2078 14.1163 15.0259)" fill="#0F6BFF"/>
+<ellipse id="Ellipse 12" cx="16.1163" cy="17.026" rx="5.5" ry="17.2759" transform="rotate(-133.145 16.1163 17.026)" fill="#0F6BFF"/>
+<ellipse id="Ellipse 5" opacity="0.5" cx="8.00779" cy="7.68537" rx="5.62703" ry="6.87748" transform="rotate(-30.8992 8.00779 7.68537)" fill="#054CFF"/>
+<ellipse id="Ellipse 9" opacity="0.5" cx="8.70813" cy="8.85571" rx="3.25108" ry="5.51362" transform="rotate(-30.8992 8.70813 8.85571)" fill="#8CACFF"/>
+<ellipse id="Ellipse 6" opacity="0.5" cx="7.47847" cy="23.926" rx="5.6" ry="6.4" fill="#009DFF"/>
+<ellipse id="Ellipse 7" opacity="0.5" cx="21.8785" cy="22.326" rx="4" ry="4.8" fill="#D489F5"/>
+<ellipse id="Ellipse 10" opacity="0.5" cx="20.2785" cy="19.126" rx="4" ry="4.8" fill="#D489F5"/>
+<ellipse id="Ellipse 8" opacity="0.7" cx="23.4785" cy="11.126" rx="5.6" ry="4.8" fill="#74E6DD"/>
+<ellipse id="Ellipse 11" cx="27.4785" cy="10.326" rx="3.2" ry="4" fill="#2C87FF"/>
+<path id="Upper right / Sky" d="M15.1677 18.9723C14.896 18.9512 14.6927 18.7147 14.7122 18.4429C15.061 13.5921 15.8903 8.40454 19.6274 5.23029C22.9566 2.41171 27.4916 2.4057 30.245 5.32645C33.0824 8.33133 32.8424 12.3038 30.197 15.1104C26.3599 19.1996 20.573 19.3932 15.1677 18.9723Z" fill="url(#paint0_linear_0_62)" fill-opacity="0.2"/>
+<path id="Lower right / Indigo" d="M14.8259 16.39C14.848 16.1284 15.0711 15.9312 15.3334 15.9406C18.448 16.0513 22.215 16.4589 24.8527 18.1398C27.3207 19.7195 28.1987 22.9336 26.8401 25.5137C25.6002 27.886 22.9721 29.1105 20.2016 28.6185C16.7251 28.0117 14.9334 25.3661 14.7495 22.4636C14.6392 20.7103 14.652 18.4515 14.8259 16.39Z" fill="url(#paint1_linear_0_62)" fill-opacity="0.2"/>
+<path id="Lower left / Cyan reflection" d="M17.3717 16.0044C17.6504 16.0152 17.8664 16.2523 17.8514 16.5308C17.6165 20.904 17.3354 24.8619 14.7376 28.1747C12.2005 31.4014 8.63867 32.4751 5.06019 31.6698C1.57587 30.8919 -0.174591 28.2679 0.379354 24.729C0.966535 21.0477 4.0797 18.0567 7.68035 16.8241C10.7111 15.785 13.9431 15.8707 17.3717 16.0044Z" fill="url(#paint2_radial_0_62)" fill-opacity="0.2"/>
+<path id="Upper left / Azure" d="M17.3623 17.4721C17.3399 17.726 17.1295 17.9215 16.8746 17.9231C12.9602 17.947 7.92861 17.4014 4.62893 15.5517C1.0293 13.5289 -0.582659 10.0037 0.189125 6.17211C0.964692 2.24113 3.85103 0.0664936 7.57423 0.00150491C11.5567 -0.0680089 14.7536 2.27631 16.2786 5.87472C17.8379 9.56873 17.6855 13.8121 17.3623 17.4721Z" fill="url(#paint3_linear_0_62)" fill-opacity="0.2"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_62" x1="28.3374" y1="5.14615" x2="15.1159" y2="18.3432" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4BBDFC"/>
+<stop offset="0.65" stop-color="#3CADFD"/>
+<stop offset="1" stop-color="#54BCFC"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_62" x1="22.2898" y1="15.9861" x2="18.7186" y2="28.7214" gradientUnits="userSpaceOnUse">
+<stop stop-color="#084AE2"/>
+<stop offset="0.52" stop-color="#0445D9"/>
+<stop offset="1" stop-color="#0240D5"/>
+</linearGradient>
+<radialGradient id="paint2_radial_0_62" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(17.5904 15.7668) scale(16.6183 16.4343)">
+<stop stop-color="#A5F4FF"/>
+<stop offset="0.4" stop-color="#72D0FD"/>
+<stop offset="0.75" stop-color="#3CADFD"/>
+<stop offset="1" stop-color="#30A4FD"/>
+</radialGradient>
+<linearGradient id="paint3_linear_0_62" x1="2.93611" y1="2.96813" x2="18.0792" y2="17.0494" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38ADFE"/>
+<stop offset="0.62" stop-color="#34A7FD"/>
+<stop offset="1" stop-color="#2CA8FD"/>
+</linearGradient>
+</defs>
+</svg>

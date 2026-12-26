@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34.898" height="31.5842" viewBox="0 0 34.898 31.5842" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="V2 Icon &#194;&#183; Iris &#194;&#183; Analyzing (84px)">
+<g id="Iris Outer Disc" filter="url(#filter0_f_0_28)">
+<path d="M16.1583 22.7563C19.472 22.7563 22.1583 20.07 22.1583 16.7563C22.1583 13.4426 19.472 10.7563 16.1583 10.7563C12.8446 10.7563 10.1583 13.4426 10.1583 16.7563C10.1583 20.07 12.8446 22.7563 16.1583 22.7563Z" fill="white"/>
+</g>
+<path id="Iris Blade 1" d="M20.5842 22.6754C24.7999 25.5381 29.7129 25.6563 31.5577 22.9395C33.4025 20.2227 31.4806 15.6997 27.2649 12.8371C23.0492 9.97441 18.1362 9.8562 16.2914 12.573C14.4466 15.2897 16.3685 19.8128 20.5842 22.6754Z" fill="#1A4CE0" fill-opacity="0.22"/>
+<path id="Iris Blade 2" d="M14.0697 20.6106C13.2726 25.6436 15.2557 30.1403 18.4992 30.654C21.7427 31.1678 25.0183 27.504 25.8155 22.4709C26.6127 17.4379 24.6295 12.9414 21.386 12.4277C18.1425 11.914 14.8669 15.5776 14.0697 20.6106Z" fill="#1A4CE0" fill-opacity="0.28"/>
+<path id="Iris Blade 4" d="M8.96315 14.7642C4.01291 15.9733 0.631654 19.5395 1.41085 22.7297C2.19004 25.9198 6.83463 27.5258 11.7849 26.3167C16.7351 25.1076 20.1166 21.5413 19.3374 18.3511C18.5582 15.161 13.9134 13.5551 8.96315 14.7642Z" fill="#1A4CE0" fill-opacity="0.4"/>
+<path id="Iris Blade 6" d="M16.2797 7.61204C13.4 3.408 8.86924 1.50446 6.15997 3.36028C3.4507 5.21611 3.58889 10.1285 6.46862 14.3326C9.34835 18.5366 13.8792 20.4404 16.5885 18.5846C19.2977 16.7287 19.1595 11.8161 16.2797 7.61204Z" fill="#1A4CE0" fill-opacity="0.52"/>
+<path id="Iris Blade 8" d="M25.2135 16.1093C28.759 12.4492 29.7211 7.62971 27.3623 5.34486C25.0036 3.06001 20.2172 4.17506 16.6717 7.83518C13.1263 11.4953 12.1643 16.3146 14.523 18.5994C16.8818 20.8843 21.668 19.7695 25.2135 16.1093Z" fill="#1A4CE0" fill-opacity="0.64"/>
+</g>
+<defs>
+<filter id="filter0_f_0_28" x="4.15828" y="4.75633" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="3" result="effect1_foregroundBlur_0_28"/>
+</filter>
+</defs>
+</svg>

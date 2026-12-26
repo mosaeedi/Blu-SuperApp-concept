@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="354" height="12" viewBox="0 0 354 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Receipt perforation" clip-path="url(#clip0_0_63)">
+<rect width="354" height="12" fill="white"/>
+<path id="Perforated rule" d="M9 5.5H10.5M345 5.5H343.5M14.5 5.5H17.5M21.5 5.5H24.5M28.5 5.5H31.5M35.5 5.5H38.5M42.5 5.5H45.5M49.5 5.5H52.5M56.5 5.5H59.5M63.5 5.5H66.5M70.5 5.5H73.5M77.5 5.5H80.5M84.5 5.5H87.5M91.5 5.5H94.5M98.5 5.5H101.5M105.5 5.5H108.5M112.5 5.5H115.5M119.5 5.5H122.5M126.5 5.5H129.5M133.5 5.5H136.5M140.5 5.5H143.5M147.5 5.5H150.5M154.5 5.5H157.5M161.5 5.5H164.5M168.5 5.5H171.5M175.5 5.5H178.5M182.5 5.5H185.5M189.5 5.5H192.5M196.5 5.5H199.5M203.5 5.5H206.5M210.5 5.5H213.5M217.5 5.5H220.5M224.5 5.5H227.5M231.5 5.5H234.5M238.5 5.5H241.5M245.5 5.5H248.5M252.5 5.5H255.5M259.5 5.5H262.5M266.5 5.5H269.5M273.5 5.5H276.5M280.5 5.5H283.5M287.5 5.5H290.5M294.5 5.5H297.5M301.5 5.5H304.5M308.5 5.5H311.5M315.5 5.5H318.5M322.5 5.5H325.5M329.5 5.5H332.5M336.5 5.5H339.5" stroke="#C8D7E7"/>
+<circle id="Left notch" cy="6" r="6" fill="#F5F9FD"/>
+<circle id="Right notch" cx="354" cy="6" r="6" fill="#F5F9FD"/>
+</g>
+<defs>
+<clipPath id="clip0_0_63">
+<rect width="354" height="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,353 @@
+.chat,
+.recent,
+.support {
+  background: linear-gradient(180deg, #d9e5f3, #f5f7fa 22%, #eef3f8);
+}
+.conversation {
+  isolation: isolate;
+  overflow: clip;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.conversation .head,
+.recent .head {
+  margin: 0 18px;
+  height: 50px;
+  flex-shrink: 0;
+  position: relative;
+}
+.recent .head {
+  margin: 0 0 34px;
+}
+.chat-tools,
+.recent .chat-pill {
+  position: absolute;
+  left: 0;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.chat-pill {
+  height: 34px;
+  background: #ffffffa8;
+  border: 1px solid white;
+  color: #1e437a;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  border-radius: 22px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.welcome ~ .chat-pill,
+.recent .chat-pill,
+.chat-pill:only-child {
+  padding: 0 11px;
+}
+.conversation .head h1,
+.recent .head h1 {
+  font-size: 16px;
+}
+.messages {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 18px 95px;
+  min-height: 0;
+}
+.welcome {
+  text-align: center;
+  padding-top: 61px;
+}
+.orb {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  background: linear-gradient(135deg, #fffffff2, #e2eefff2);
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 76px;
+  height: 76px;
+  box-shadow: 0 12px 28px #2b66e82e;
+}
+.orb img {
+  animation: breathe 3s ease-in-out infinite;
+}
+.welcome h1,
+.recent .scroller > h1 {
+  font-size: 19px;
+  font-weight: 900;
+  margin: 14px 0 36px;
+}
+.recent .scroller > h1 {
+  margin-bottom: 20px;
+}
+.prompts button,
+.follow button {
+  display: flex;
+  align-items: center;
+  text-align: right;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #dfeaf9;
+  border-radius: 22px;
+  gap: 12px;
+  padding: 12px 14px;
+  min-height: 80px;
+  margin-bottom: 12px;
+  animation: rise 0.37s backwards;
+}
+.prompts button:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.prompts button:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.prompts img:first-child {
+  border-radius: 16px;
+}
+.prompts b {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+}
+.prompts img:last-child,
+.follow img {
+  padding: 9px;
+  border-radius: 50%;
+  background: #f0f6ff;
+}
+.recent .prompts b,
+.recent .prompts small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.question,
+.bubble {
+  background: #e2ebf4;
+  border: 1px solid #fff;
+  border-radius: 20px 6px 20px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  width: 268px;
+  padding: 12px 16px;
+  animation: rise 0.28s;
+  overflow-wrap: anywhere;
+}
+.question {
+  margin-bottom: 14px;
+  text-align: right;
+}
+.response {
+  margin-bottom: 16px;
+  animation: rise 0.29s;
+}
+.response > b {
+  display: block;
+  text-align: left;
+  font-size: 11px;
+  color: #516785;
+  margin-bottom: 6px;
+}
+.bubble {
+  width: 100%;
+  font-weight: 400;
+  background: #ffffffa8;
+  border-color: #dfeaf9;
+  border-radius: 6px 24px 24px 24px;
+  padding: 18px;
+}
+.bubble p {
+  line-height: 20px;
+}
+.result,
+.follow button {
+  background: #f8fafc;
+  border: 1px solid #ebeff4;
+  border-radius: 18px;
+  padding: 15px 16px;
+  margin-top: 16px;
+  font-size: 11px;
+  animation: rise 0.32s;
+}
+.result small,
+.result .pair {
+  font-size: 10px;
+}
+.result .pair {
+  padding: 3px 0;
+}
+.result strong {
+  font-size: 15px;
+  display: block;
+  margin-top: 4px;
+  font-weight: 800;
+}
+.result em {
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  padding: 1px 9px;
+  border-radius: 8px;
+  color: #526782;
+  background: #ebeff4;
+}
+.result hr {
+  height: 1px;
+  background: #e6edf5;
+  border: none;
+  margin: 14px 0 12px;
+}
+.breakdown + .breakdown {
+  margin-top: 9px;
+}
+.bar {
+  margin-top: 3px;
+  border-radius: 8px;
+  height: 6px;
+  background: #ebeff4;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  animation: reveal 0.7s;
+}
+.result .row {
+  padding: 4px 0;
+  font-size: 11px;
+  min-height: 48px;
+  border: none;
+}
+.result .row img {
+  width: 40px;
+  height: 40px;
+  border-radius: 16px;
+}
+.result .row + .row {
+  margin-top: 8px;
+}
+.cafes {
+  margin-top: 16px;
+}
+.cafes .row {
+  font-size: 12px;
+}
+.follow {
+  margin-top: 15px;
+}
+.follow button {
+  border-radius: 16px;
+  padding: 8px 12px;
+  min-height: 54px;
+  margin: 8px 0 0;
+}
+.follow img {
+  background: #ebeff4;
+}
+.follow small {
+  font-size: 10px;
+}
+.thinking {
+  border-radius: 30px;
+  background: white;
+  margin: 20px auto;
+  width: fit-content;
+  padding: 9px 14px;
+  font-size: 10px;
+  color: #526782;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.thinking img {
+  animation: rotate 1.1s linear infinite;
+}
+.thinking span {
+  animation: fade 0.65s infinite alternate;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.composer {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  right: 8px;
+  left: 8px;
+  height: 51px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 30px;
+  border: 1.5px solid #cfe4ff;
+  background: white;
+  box-shadow: 0 8px 20px #23416814;
+  padding: 8px;
+}
+.conversation:before,
+.conversation:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  bottom: 5px;
+  right: -20px;
+  transform: scaleY(-1);
+  width: 425px;
+  height: 148px;
+  background: url(/art/inputGlow1.svg) center no-repeat;
+}
+.conversation:after {
+  right: 103px;
+  bottom: -56px;
+  transform: scaleX(-1);
+  background-image: url(/art/inputGlow2.svg);
+}
+.conversation:has(.welcome):before {
+  background-image: url(/art/chatGlow1.svg);
+}
+.conversation:has(.welcome):after {
+  background-image: url(/art/chatGlow2.svg);
+}
+.composer input {
+  font-size: 12px;
+}
+.composer button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0f5fc;
+  flex: none;
+}
+.composer button:last-child {
+  background: #3089ee;
+}
+.composer button:last-child:disabled {
+  background: #506785;
+}
+.support {
+  background: white;
+}
+.support-intro {
+  margin: 15px 0;
+}
+.support-intro small {
+  text-align: center;
+}
+.support-intro p {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px 20px 20px;
+  margin-top: 14px;
+  font-size: 12px;
+}

@@ -1,0 +1,32 @@
+import sharp from 'sharp'
+import { mkdir, readdir, copyFile, stat, writeFile } from 'node:fs/promises'
+import { parse } from 'node:path'
+
+// Retain original Figma exports in design/figma. Produce device-sized lossless
+// web renditions in public/art, preserving aspect ratios and transparency.
+const folder = 'design/figma'
+const out = 'public/art'
+await mkdir(out, { recursive: true })
+const art = {}
+const wide = new Set(
+  'birthday coins billReward invitation plusCards metalCard plus premium tiers metal'.split(' '),
+)
+const medium = new Set('hotel coffee filimo cinema crown iphone mac'.split(' '))
+for (const file of (await readdir(folder)).sort()) {
+  const { name, ext } = parse(file)
+  if (!['.svg', '.png'].includes(ext)) continue
+  const src = folder + '/' + file
+  const dest = out + '/' + name + (ext === '.png' ? '.webp' : ext)
+  art[name] = './' + dest.slice(7)
+  const info = await stat(src)
+  if (!info.size) throw Error('Empty export ' + file)
+  const last = await stat(dest).catch(() => null)
+  if (last?.size && last.mtimeMs >= info.mtimeMs) continue
+  if (ext === '.svg') await copyFile(src, dest)
+  else
+    await sharp(src)
+      .resize({ width: wide.has(name) ? 1200 : medium.has(name) ? 600 : 300, withoutEnlargement: true })
+      .webp({ lossless: true, effort: 3 })
+      .toFile(dest)
+}
+await writeFile('src/art.json', JSON.stringify(art, null, 2) + '\n')

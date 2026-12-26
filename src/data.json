@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "محمدرضا سعیدی",
+    "address": "تهران، سعادت آباد، بلوار دریا، کوچه ساحل، پلاک ۲",
+    "points": 1250,
+    "membership": "base",
+    "junior": 2986494
+  },
+  "accounts": [
+    {
+      "title": "کارت بلو",
+      "balance": 720450000,
+      "number": "6219860000008615",
+      "iban": "IR060000000000000000008615"
+    },
+    {
+      "title": "بانک ملت",
+      "balance": 213780000,
+      "number": "6104330000005248",
+      "iban": "IR120000000000000000005248"
+    }
+  ],
+  "funds": [
+    {
+      "title": "صندوق طلا",
+      "icon": "gold",
+      "value": 825000000,
+      "gain": 15000000,
+      "description": "ارزشش با قیمت طلا و نرخ ارز تغییر می‌کنه."
+    },
+    {
+      "title": "صندوق درآمد ثابت",
+      "icon": "income",
+      "value": 435000000,
+      "gain": 7300000,
+      "description": "بیشتر در اوراق و سپرده سرمایه‌گذاری می‌کنه."
+    },
+    {
+      "title": "صندوق نقره",
+      "icon": "silver",
+      "value": 240000000,
+      "gain": -2000000,
+      "description": "با قیمت نقره و تقاضای صنعتی بالا و پایین می‌ره."
+    },
+    {
+      "title": "صندوق برنز",
+      "icon": "bronze",
+      "value": 0,
+      "gain": 0,
+      "description": "صندوقی تازه برای سرمایه‌گذاری در فلزات صنعتی."
+    }
+  ],
+  "market": {
+    "gold": 32618840,
+    "returns": [3.2, 7.3, 25.6],
+    "feeRate": 0.001,
+    "monthlyGold": 160000000,
+    "idleBalance": 180000000
+  },
+  "spending": [
+    { "title": "رستوران و کافه", "amount": 32000000 },
+    { "title": "سوپرمارکت و روزمره", "amount": 29500000 },
+    { "title": "قبض و اشتراک", "amount": 23000000 }
+  ],
+  "cafes": [
+    ["لمیز", 9870000, 29],
+    ["کافه ویونا", 3125000, 28],
+    ["کلانا", 1250000, 21],
+    ["سام کافه", 2900000, 19],
+    ["کافه گراف", 3100000, 10],
+    ["کافه رُستا", 4950000, 4]
+  ],
+  "cheque": { "name": "آرش", "amount": 30000000, "date": "فردا، ۴ آذر", "end": "۲۵۸۲" },
+  "order": {
+    "name": "هدفون سونی WH-1000XM5",
+    "store": "دیجی‌لند",
+    "id": "۱۲۳۴۵۶۷۸",
+    "date": "۱۴۰۵/۰۹/۰۳",
+    "eta": "امروز، ساعت ۱۴ تا ۱۸",
+    "tracking": "۱۸۳۴۰",
+    "recipient": "بهروز پورخورشیدی"
+  },
+  "transactions": [
+    {
+      "id": "10001",
+      "account": 0,
+      "title": "خرید هدفون",
+      "detail": "خرید از دیجی‌لند",
+      "date": "امروز، ۳ آذر · ۱۲:۴۰",
+      "amount": -3490000,
+      "category": "shopping",
+      "icon": "order",
+      "status": "در حال ارسال توسط پیک",
+      "order": true
+    },
+    {
+      "id": "10002",
+      "account": 0,
+      "title": "انتقال به آرش",
+      "detail": "از بلوکارت",
+      "date": "امروز، ۳ آذر · ۱۰:۱۵",
+      "amount": -5000000,
+      "category": "payment",
+      "icon": "outgoing"
+    },
+    {
+      "id": "10003",
+      "account": 0,
+      "title": "برگشت پول خرید",
+      "detail": "از خرید هایپرمارکت اطلس مال",
+      "date": "دیروز، ۲ آذر · ۱۹:۴۵",
+      "amount": 120000,
+      "category": "rewards",
+      "icon": "incoming",
+      "status": "۱٫۸٪"
+    },
+    {
+      "id": "10004",
+      "account": 0,
+      "title": "خرید سوپرمارکت",
+      "detail": "از هایپرمارکت اطلس مال",
+      "date": "دیروز، ۲ آذر · ۱۵:۰۰",
+      "amount": -6667000,
+      "category": "shopping",
+      "icon": "activityGrocery",
+      "status": "سفارش تکمیل شد"
+    },
+    {
+      "id": "10005",
+      "account": 0,
+      "title": "خرید طلا",
+      "detail": "صندوق طلا",
+      "date": "۱ آذر · ۱۱:۳۰",
+      "amount": -75000000,
+      "category": "invest",
+      "icon": "activityGold",
+      "status": "به صندوق طلا اضافه شد"
+    },
+    {
+      "id": "10006",
+      "account": 1,
+      "title": "انتقال به نگار",
+      "detail": "از بانک ملت",
+      "date": "امروز، ۳ آذر · ۱۱:۳۰",
+      "amount": -5200000,
+      "category": "payment",
+      "icon": "outgoing"
+    },
+    {
+      "id": "10007",
+      "account": 1,
+      "title": "خرید از کلانا",
+      "detail": "شعبه ونک",
+      "date": "دیروز، ۲ آذر · ۱۵:۱۰",
+      "amount": -2490000,
+      "category": "shopping",
+      "icon": "activityGrocery"
+    },
+    {
+      "id": "10008",
+      "account": 1,
+      "title": "برگشت پول خرید",
+      "detail": "کلانا",
+      "date": "دیروز، ۲ آذر · ۱۵:۱۱",
+      "amount": 373500,
+      "category": "rewards",
+      "icon": "incoming"
+    }
+  ],
+  "products": [
+    { "title": "مک‌بوک پرو ۲۰۲۳", "icon": "mac", "type": "لپ‌تاپ", "price": 120000000, "rate": 8 },
+    { "title": "آیفون ۱۶ ایر", "icon": "iphone", "type": "تلفن همراه", "price": 160000000, "rate": 5 },
+    { "title": "دوربین دیجیتال", "icon": "camera", "type": "دوربین", "price": 95000000, "rate": 6 },
+    { "title": "کنسول بازی", "icon": "console", "type": "کنسول", "price": 210000000, "rate": 12 }
+  ],
+  "stores": [
+    { "title": "کلانا", "icon": "kalana", "rate": 15, "address": "میدان ونک، خیابان خدامی" },
+    { "title": "جین‌وست", "icon": "jeans", "rate": 12, "address": "سعادت‌آباد، مرکز خرید اپال" },
+    { "title": "لمیز", "icon": "lamiz", "rate": 20, "address": "میدان ونک، خیابان ملاصدرا" },
+    { "title": "ازکی", "icon": "azki", "rate": 10, "address": "خرید آنلاین بیمه" }
+  ],
+  "rewards": [
+    { "title": "یک آیتم لمیز به انتخابت", "icon": "coffee", "cost": 800, "detail": "همه شعب لمیز" },
+    { "title": "۱ ماه اشتراک فیلیمو", "icon": "filimo", "cost": 500, "detail": "اشتراک یک‌ماهه" },
+    { "title": "۱ شب اقامت در هتل ایران رشت", "icon": "hotel", "cost": 2500, "detail": "اتاق دو نفره" },
+    { "title": "کارگاه سفال", "icon": "clay", "cost": 500, "detail": "یک جلسه سفالگری مقدماتی" },
+    { "title": "بلیت سینما برای دو نفر", "icon": "cinema", "cost": 1200, "detail": "سینما آزادی تهران" }
+  ],
+  "plans": {
+    "base": { "name": "بلو پایه", "price": 0 },
+    "plus": { "name": "بلو پلاس", "price": 149000 },
+    "pro": { "name": "بلو پرو", "price": 299000 },
+    "annual": { "name": "بلو پرو سالانه", "price": 2990000 }
+  }
+}

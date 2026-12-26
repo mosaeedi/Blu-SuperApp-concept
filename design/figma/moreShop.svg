@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Squircle">
+<rect width="68" height="68" rx="34" fill="#F4F5F7"/>
+<circle id="Dot 1" cx="24.5" cy="24.5" r="5.5" fill="#434A56"/>
+<circle id="Dot 2" cx="43.5" cy="24.5" r="5.5" fill="#434A56"/>
+<circle id="Dot 3" cx="24.5" cy="43.5" r="5.5" fill="#434A56"/>
+<circle id="Dot 4" cx="43.5" cy="43.5" r="5.5" fill="#434A56"/>
+</g>
+</svg>
