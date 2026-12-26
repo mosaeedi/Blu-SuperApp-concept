@@ -351,3 +351,139 @@
   margin-top: 14px;
   font-size: 12px;
 }
+
+/* Keep the actual tab beneath the lens until the reveal is complete. */
+.tab-underlay {
+  position: absolute;
+  inset: 0;
+  animation: glass-blur 475ms 115ms ease-in-out forwards;
+}
+.tab-underlay .ai-tab .assistant-icon,
+.chat-opening .orb .assistant-icon {
+  visibility: hidden;
+}
+.page.chat.from-tab {
+  animation: none;
+}
+.page.chat.chat-opening {
+  z-index: 4;
+  overflow: hidden;
+  animation: glass-expand 860ms both;
+}
+.chat-opening::before,
+.chat-opening .flying-icon {
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  z-index: 3;
+}
+.chat-opening::before {
+  content: '';
+  width: calc(2 * var(--glass-radius));
+  height: calc(2 * var(--glass-radius));
+  margin: calc(-1 * var(--glass-radius));
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 62%, #ffffff21 88%, #9ac9ff75 95%, white 99.7%),
+    radial-gradient(circle at 30% 27%, #52dfffad, transparent 49%),
+    radial-gradient(circle at 76% 62%, #ae88ffb5, transparent 50%),
+    radial-gradient(circle at 46% 64%, #387fff91, transparent 46%);
+  animation:
+    glass-lens 695ms 85ms ease-in-out both,
+    glass-light 710ms both;
+}
+.chat-opening .flying-icon {
+  display: flex;
+  margin: -20px;
+  filter: drop-shadow(0 0 14px white);
+  animation: glass-flight 680ms ease-in-out both;
+}
+.chat-opening .flying-icon .assistant-icon {
+  animation: glass-bloom 570ms 110ms ease-in-out;
+}
+.chat-opening .conversation,
+.chat-opening .status {
+  animation: fade 190ms 455ms ease-in-out backwards;
+}
+.chat-opening .head,
+.chat-opening .welcome h1,
+.chat-opening .composer {
+  animation: glass-arrive 245ms 460ms ease-out backwards;
+}
+.chat-opening .welcome h1 {
+  animation-delay: 555ms;
+}
+.chat-opening .composer {
+  animation-delay: 475ms;
+}
+.chat-opening .welcome .prompts button {
+  animation-duration: 274ms;
+  animation-delay: 490ms;
+}
+.chat-opening .welcome .prompts button:nth-child(2) {
+  animation-delay: 537ms;
+}
+.chat-opening .welcome .prompts button:nth-child(3) {
+  animation-delay: 584ms;
+}
+@keyframes glass-blur {
+  to {
+    filter: blur(12px);
+  }
+}
+@keyframes glass-expand {
+  0% {
+    clip-path: circle(30px at var(--glass-x) var(--glass-y));
+  }
+  9.884% {
+    clip-path: circle(25px at var(--glass-x) var(--glass-y));
+    animation-timing-function: ease-in-out;
+  }
+  90.698%,
+  100% {
+    clip-path: circle(var(--glass-radius) at var(--glass-endX) var(--glass-endY));
+  }
+}
+@keyframes glass-lens {
+  from {
+    transform: translate3d(var(--glass-x), var(--glass-y), 0) scale(var(--glass-start));
+  }
+  to {
+    transform: translate3d(var(--glass-endX), var(--glass-endY), 0);
+  }
+}
+@keyframes glass-light {
+  0%,
+  12%,
+  100% {
+    opacity: 0;
+  }
+  32%,
+  61% {
+    opacity: 1;
+  }
+}
+@keyframes glass-flight {
+  from {
+    transform: translate3d(var(--glass-x), var(--glass-y), 0) scale(0.8);
+  }
+  16% {
+    transform: translate3d(var(--glass-x), var(--glass-y), 0) scale(0.66);
+  }
+  to {
+    transform: translate3d(var(--glass-endX), var(--glass-endY), 0);
+  }
+}
+@keyframes glass-bloom {
+  50% {
+    scale: 2.15;
+    rotate: -15deg;
+  }
+}
+@keyframes glass-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}

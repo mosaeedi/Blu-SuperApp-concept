@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/vazirmatn'
 import { lookup, storageKey, record, id, type Account } from './model'
-import { Art, Status, Ctx, tabs, Dock, type AppState, type Sheet, type Route } from './ui'
+import { Art, AssistantIcon, Status, Ctx, tabs, Dock, type AppState, type Sheet, type Route } from './ui'
 import { Overview } from './overview'
 import { Activity, Order, Details } from './payments'
 import { Profile, Club, Plans, Tier, Checkout, MembershipSheet } from './membership'
@@ -41,6 +41,7 @@ function App() {
   const [sheet, setSheet] = useState<Sheet>()
   const [toast, setToast] = useState('')
   const [route, setRoute] = useState(rootRoute)
+  const [underlay, setUnderlay] = useState<Route>()
   const stack = useRef<{ route: Route; scroll: number }[]>([])
   const timer = useRef<number>(0)
   const panel = useRef<HTMLElement>(null),
@@ -94,6 +95,15 @@ function App() {
       stack.current.push({ route, scroll: panel.current?.scrollTop || 0 })
       history.pushState({ blu: stack.current.length }, '')
     }
+    // Keep the tab mounted at its current scroll position until the glass fills the screen.
+    setUnderlay(
+      page === 'chat' &&
+        !param?.includes('|') &&
+        main &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? route
+        : undefined,
+    )
     backwards.current = false
     scroll.current = 0
     setRoute({ page, param })
@@ -101,6 +111,7 @@ function App() {
   function pop() {
     close()
     const prev = stack.current.pop()
+    setUnderlay(undefined)
     backwards.current = true
     scroll.current = prev?.scroll || 0
     setRoute(prev?.route || rootRoute)
@@ -149,6 +160,33 @@ function App() {
     if (sheet) modal.current?.showModal()
     else modal.current?.close()
   }, [sheet])
+  useLayoutEffect(() => {
+    if (!underlay) return
+    const page = panel.current!.parentElement!
+    const dock = page.closest('.device')!.querySelector('.ai-tab')!
+    const orb = page.querySelector('.orb')
+    if (!orb) {
+      setUnderlay(undefined)
+      return
+    }
+    // Convert viewport coordinates back to the device's zoomed design space.
+    const bounds = page.getBoundingClientRect()
+    const scale = bounds.width / page.offsetWidth
+    function center(element: Element) {
+      const rect = element.getBoundingClientRect()
+      return [
+        (rect.left + rect.width / 2 - bounds.left) / scale,
+        (rect.top + rect.height / 2 - bounds.top) / scale,
+      ]
+    }
+    const [x, y] = center(dock)
+    const [endX, endY] = center(orb)
+    const radius = Math.hypot(page.offsetWidth / 2, Math.max(endY, page.offsetHeight - endY)) + 48
+    for (const [key, value] of Object.entries({ x, y, endX, endY, radius })) {
+      page.style.setProperty('--glass-' + key, value + 'px')
+    }
+    page.style.setProperty('--glass-start', String(25 / radius))
+  }, [underlay])
   function ask(q?: string) {
     go('chat', id() + (q ? '|' + q : ''))
   }
@@ -162,13 +200,91 @@ function App() {
     open('success', next.transactions[0].id)
   }
   const main = tabs.some((t) => t === route.page)
-  const Screen = main ? Overview : screens[route.page as keyof typeof screens]
-  const chat = ['chat', 'support'].includes(route.page)
+  const context = {
+    phone,
+    a,
+    save,
+    go,
+    back,
+    open,
+    close,
+    notify,
+    route,
+    bank,
+    setBank,
+    ask,
+    logout,
+    pay,
+  }
+  function layer(current: Route, behind: boolean) {
+    const tab = tabs.some((t) => t === current.page)
+    const Screen = tab ? Overview : screens[current.page as keyof typeof screens]
+    const fromTab =
+      current.page === 'chat' &&
+      !current.param?.includes('|') &&
+      !backwards.current &&
+      tabs.some((t) => t === stack.current.at(-1)?.route.page)
+    const chat = ['chat', 'support'].includes(current.page)
+    return (
+      <Ctx.Provider
+        key={current.page + current.param}
+        value={behind ? { ...context, route: current } : context}
+      >
+        <div className={behind ? 'tab-underlay' : undefined} inert={behind}>
+          <main
+            onAnimationEnd={(event) => {
+              if (event.animationName === 'glass-expand') setUnderlay(undefined)
+            }}
+            className={
+              'page ' +
+              current.page +
+              (bank === 1 && current.page === 'wallet' ? ' red' : '') +
+              (backwards.current ? ' returning' : '') +
+              (fromTab ? ' from-tab' : '') +
+              (!behind && underlay ? ' chat-opening' : '')
+            }
+          >
+            {!tab && <Status />}
+            <section
+              ref={behind ? undefined : panel}
+              className={'scroller ' + (chat ? 'conversation' : '') + (tab ? ' primary-page' : '')}
+            >
+              {tab && (
+                <>
+                  <div className="backdrop">
+                    {current.page === 'home' && (
+                      <>
+                        <Art name="glow2" className="wash left-wash" />
+                        <Art name="glow3" className="wash right-wash" />
+                      </>
+                    )}
+                    {current.page === 'invest' && <Art name="investGlow" className="wash investing" />}
+                    {current.page === 'everyday' && <Art name="shopGlow" className="wash shopping" />}
+                  </div>
+                  <Status
+                    light={current.page === 'home'}
+                    variant={
+                      current.page === 'everyday' ? 'E' : current.page === 'wallet' && bank ? 'M' : ''
+                    }
+                  />
+                </>
+              )}
+              <Screen />
+            </section>
+            {!behind && underlay && (
+              <span className="flying-icon">
+                <AssistantIcon size={40} />
+              </span>
+            )}
+          </main>
+          {tab && <Dock />}
+        </div>
+      </Ctx.Provider>
+    )
+  }
   const startY = useRef(0)
   return (
-    <Ctx.Provider
-      value={{ phone, a, save, go, back, open, close, notify, route, bank, setBank, ask, logout, pay }}
-    >
+    <Ctx.Provider value={context}>
       <div
         className={
           'device ' +
@@ -180,44 +296,8 @@ function App() {
           <Login login={login} />
         ) : (
           <>
-            <main
-              key={route.page + route.param}
-              className={
-                'page ' +
-                route.page +
-                (bank === 1 && route.page === 'wallet' ? ' red' : '') +
-                (backwards.current ? ' returning' : '')
-              }
-            >
-              {!main && <Status />}
-              <section
-                ref={panel}
-                className={'scroller ' + (chat ? 'conversation' : '') + (main ? ' primary-page' : '')}
-              >
-                {main && (
-                  <>
-                    <div className="backdrop">
-                      {route.page === 'home' && (
-                        <>
-                          <Art name="glow2" className="wash left-wash" />
-                          <Art name="glow3" className="wash right-wash" />
-                        </>
-                      )}
-                      {route.page === 'invest' && <Art name="investGlow" className="wash investing" />}
-                      {route.page === 'everyday' && <Art name="shopGlow" className="wash shopping" />}
-                    </div>
-                    <Status
-                      light={route.page === 'home'}
-                      variant={
-                        route.page === 'everyday' ? 'E' : route.page === 'wallet' && bank ? 'M' : ''
-                      }
-                    />
-                  </>
-                )}
-                <Screen />
-              </section>
-            </main>
-            {main && <Dock />}
+            {underlay && layer(underlay, true)}
+            {layer(route, false)}
           </>
         )}
         <div className="indicator" />
