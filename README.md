@@ -13,6 +13,7 @@ npm run dev
 
 Open the Network URL printed by Vite on a phone connected to the same Wi-Fi. Enter any example phone number and use **111111** as the verification code. Tap تأیید و ورود and then ورود به بلو. The code expires after 45 seconds. Tap ارسال مجدد کد to restart the timer. English, Persian and Arabic numerals work. The prototype sends no SMS and uses no banking or AI service. Use fictional information only. Anyone using the same browser and number can reopen that demo account.
 
+* Open the monthly gold introduction to see the guide and try the assistant. Choose **بعداً می‌خونم** to leave it unread. Revisit all six announcements in **پروفایل → پیام‌های بلو**. The notification setting controls popups and leaves message history available.
 * Swipe the home story to see the cheque reminder. Tap the gift for BluClub or the avatar for settings and plans.
 * Switch bank cards in the wallet, transfer money, pay a bill and open the new receipt. The two balances change independently.
 * Try a shop search, open a product and confirm a simulated purchase. Filter activity by category or bank.
@@ -30,6 +31,7 @@ Open the Network URL printed by Vite on a phone connected to the same Wi-Fi. Ent
 
 Edit [src/data.json](src/data.json) to set the starting profile, account balances, activity, cheque, order, spending, fund values, prices, subscription plans and rewards. The development server reloads changes. For a static build, run `npm run build` again.
 
+* The `announcements` list supplies inbox content in display order. Give each campaign a unique ID. The first popup configured for a tab is its featured message. Read and dismissal states are saved separately by ID for each demo account. Set one detail action per item using `question`, `store`, `plan`, or `options`. The app uses example offers and local state without sending push notifications.
 * All monetary fields are in **rials** except `plans.*.price`, which is in **tomans**. Positive transaction amounts are credits. The seeded balances already include the example history.
 * Keep the Blu and Mellat accounts at indices 0 and 1. Preserve the seed fund and reward ordering and one transaction with `order: true` for the headphone journey. Use icon names from [src/art.json](src/art.json).
 * The active login is scoped to the tab. Changes are saved per number in browser local storage. To see fresh starting values, use a different number or choose **پروفایل → بازنشانی داده‌های نمایشی**. Increment `version` to start a new set of accounts without deleting previous data.

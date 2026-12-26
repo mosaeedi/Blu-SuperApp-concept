@@ -5,7 +5,7 @@ const button = (p: Page, name: string) => p.getByRole('button', { name, exact: t
 const click = (p: Page, name: string) => button(p, name).click()
 const match = (p: Page, name: string) => p.getByRole('button', { name, disabled: false }).last().click()
 const visible = (p: Page, s: string) => expect(p.getByText(s, { exact: false }).last()).toBeVisible()
-async function login(p: Page, phone = '09120000123', wrong = false) {
+async function signIn(p: Page, phone = '09120000123', wrong = false) {
   await p.locator('input[type=tel]').fill(phone)
   await click(p, 'دریافت کد تأیید')
   const otp = p.getByLabel('کد تأیید')
@@ -18,6 +18,10 @@ async function login(p: Page, phone = '09120000123', wrong = false) {
   await click(p, 'تأیید و ورود')
   await click(p, 'ورود به بلو')
   await expect(p.locator('.home')).toBeVisible()
+}
+async function login(p: Page, phone?: string, wrong = false) {
+  await signIn(p, phone, wrong)
+  if (await p.locator('.announcement-popup').count()) await click(p, 'بعداً می‌خونم')
 }
 async function say(p: Page, msg: string) {
   await p.getByLabel('پیام', { exact: true }).fill(msg)
@@ -424,4 +428,106 @@ test('reduced motion presents the complete AI card and opens the wallet question
   await expect(card).toContainText('مرور هزینه‌ها با دستیار بلو')
   await card.click()
   await visible(p, 'این ماه بیشتر کجا خرج کردم؟')
+})
+
+test('campaign opens the guide, hands off to the assistant and remembers the read state', async ({
+  page: p,
+}) => {
+  await signIn(p)
+  const popup = p.getByRole('dialog', { name: 'هر ماه، کمی طلا' })
+  await expect(popup).toBeVisible()
+  await click(p, 'آشنایی با خرید خودکار')
+  await expect(popup).toHaveCount(0)
+  await expect(p.locator('.announcement li')).toHaveCount(3)
+  await click(p, 'برنامه‌ریزی با دستیار بلو')
+  await visible(p, 'تأیید خرید اتوماتیک')
+  await click(p, 'بازگشت')
+  await click(p, 'بازگشت')
+  await expect(p.locator('.home')).toBeVisible()
+  await p.reload()
+  await click(p, 'پروفایل')
+  await expect(p.locator('.inbox-count')).toHaveText('۱')
+  await match(p, 'پیام‌های بلو')
+  await expect(p.locator('.inbox-item')).toHaveCount(6)
+  await expect(p.locator('.inbox-item[data-unread=true]')).toContainText('لمیز')
+  await click(p, 'خواندن همه')
+  await expect(p.locator('.unread-dot')).toHaveCount(0)
+  await click(p, 'بازگشت')
+  await expect(p.locator('.inbox-count')).toHaveCount(0)
+  await click(p, 'بازگشت')
+  await expect(p.locator('.inbox-dot')).toHaveCount(0)
+  await p.reload()
+  await expect(p.locator('.home')).toBeVisible()
+  await expect(p.locator('.inbox-dot')).toHaveCount(0)
+})
+
+test('read later keeps the campaign in history and other accounts get their own inbox', async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 360, height: 740 })
+  await signIn(p)
+  const card = await p.locator('.announcement-popup article').boundingBox()
+  expect(Math.abs(card!.x + card!.width / 2 - 180)).toBeLessThan(2)
+  await click(p, 'بعداً می‌خونم')
+  await click(p, 'روزمره')
+  await expect(p.locator('.inbox-dot')).toBeVisible()
+  await p.reload()
+  await click(p, 'پروفایل')
+  await expect(p.locator('.inbox-count')).toHaveText('۲')
+  await match(p, 'پیام‌های بلو')
+  await match(p, 'صبحانه با لمیز')
+  await click(p, 'دیدن شعبهٔ لمیز')
+  await visible(p, 'میدان ونک')
+  await click(p, 'بستن')
+  await click(p, 'بازگشت')
+  await visible(p, '۱ پیام خوانده‌نشده')
+  for (const [title, next] of [
+    ['شب‌های بلند', 'سینما آزادی'],
+    ['آخر هفته بریم', 'هتل ایران'],
+    ['تجربهٔ تازه', 'ساخت کاسه'],
+    ['فیلیمو به بلو', 'سرویس‌های همراه'],
+  ]) {
+    await match(p, title)
+    await p.locator('.announcement .primary').click()
+    await visible(p, next)
+    await click(p, next === 'سرویس‌های همراه' ? 'بازگشت' : 'بستن')
+    await click(p, 'بازگشت')
+  }
+  await match(p, 'هر ماه، کمی طلا')
+  await click(p, 'بازگشت')
+  await visible(p, 'همهٔ پیام‌ها رو خوندی')
+  await click(p, 'بازگشت')
+  await click(p, 'خروج از حساب')
+  await click(p, 'خروج از حساب')
+  await signIn(p, '09120000124')
+  await click(p, 'بستن')
+  await click(p, 'پروفایل')
+  await expect(p.locator('.inbox-count')).toHaveText('۲')
+})
+
+test('existing accounts retain settings and can read campaigns with popups disabled', async ({
+  page: p,
+}) => {
+  await login(p)
+  await click(p, 'پروفایل')
+  await match(p, 'تنظیمات اعلان‌ها')
+  await p.evaluate(() => {
+    const key = Object.keys(localStorage).find((key) => key.startsWith('blu:v'))!
+    const account = JSON.parse(localStorage.getItem(key)!)
+    delete account.readAnnouncements
+    delete account.dismissedAnnouncements
+    localStorage.setItem(key, JSON.stringify(account))
+  })
+  await p.reload()
+  await expect(p.locator('.home')).toBeVisible()
+  await expect(p.locator('.announcement-popup')).toHaveCount(0)
+  await click(p, 'پروفایل')
+  await expect(p.locator('.inbox-count')).toHaveText('۲')
+  await match(p, 'تنظیمات اعلان‌ها')
+  await click(p, 'بازگشت')
+  await expect(p.locator('.announcement-popup')).toBeVisible()
+  await p.keyboard.press('Escape')
+  await expect(p.locator('.announcement-popup')).toHaveCount(0)
+  await click(p, 'کیف پول')
+  await expect(p.locator('.announcement-popup')).toHaveCount(0)
 })

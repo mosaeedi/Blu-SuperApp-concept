@@ -1,3 +1,4 @@
+import { unreadAnnouncements } from './announcements'
 import { Banner } from './banner'
 import { useState } from 'react'
 import { data, fa, gain, money, number, share, sum, total, type Transaction } from './model'
@@ -99,6 +100,7 @@ export function Overview() {
           <span>
             <Art name="avatar" />
           </span>
+          {unreadAnnouncements(a).length > 0 && <Art name="inboxDot" className="inbox-dot" />}
           {['pro', 'annual'].includes(a.membership) && <Art name="pro" className="pro" />}
         </button>
         <h1>

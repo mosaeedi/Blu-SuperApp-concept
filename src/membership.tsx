@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { data, fa, fresh, money, number, pointCode, record, toman, type Plan } from './model'
 import { Art, Head, Pair, Row, Title, useApp, type Sheet } from './ui'
+import { InboxEntry } from './announcements'
+
 const settings = [
   ['identity', 'اطلاعات شخصی', 'personal'],
-  ['bell', 'اعلان‌ها', 'alerts'],
+  ['bell', 'تنظیمات اعلان‌ها', 'alerts'],
   ['pin', 'نشانی‌های من', 'address'],
   ['mode', 'نمایش برنامه', 'theme'],
   ['headset', 'پشتیبانی', 'support'],
@@ -32,6 +34,7 @@ export function Profile() {
         </b>
         <small>حساب شخصی</small>
       </button>
+      <InboxEntry />
       <button aria-label="جشنواره تولد بلو" className="birthday" onClick={() => open('campaign')}>
         <Art name="birthday" />
       </button>

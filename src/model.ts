@@ -25,6 +25,8 @@ export type Account = typeof data.profile & {
   reminder: boolean
   orderCancelled: boolean
   alerts: boolean
+  readAnnouncements: string[]
+  dismissedAnnouncements: string[]
   privacy: boolean
   quick: string[]
   services: string[]
@@ -58,6 +60,8 @@ export function fresh(): Account {
     reminder: false,
     orderCancelled: false,
     alerts: true,
+    readAnnouncements: [],
+    dismissedAnnouncements: [],
     privacy: false,
     quick: ['send', 'bills', 'receipts', 'moreHome'],
     services: ['auto', 'chequeBook', 'mandate', 'junior', 'refund', 'split', 'bill', 'moreWallet'],
@@ -69,7 +73,7 @@ export function fresh(): Account {
 export function lookup(phone: string): Account {
   try {
     const item = localStorage.getItem(storageKey(phone))
-    if (item) return JSON.parse(item)
+    if (item) return { ...fresh(), ...JSON.parse(item) }
   } catch {
     /* Local storage can be disabled. */
   }

@@ -4,6 +4,8 @@ export const tabs = ['home', 'everyday', 'invest', 'wallet'] as const
 export type Page =
   | (typeof tabs)[number]
   | 'profile'
+  | 'inbox'
+  | 'announcement'
   | 'club'
   | 'activity'
   | 'order'

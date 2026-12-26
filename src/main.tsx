@@ -13,6 +13,8 @@ import './banner.css'
 import './details.css'
 import './chat.css'
 
+import { Announcement, AnnouncementPopup, Inbox, AnnouncementOptions } from './announcements'
+import './announcements.css'
 import { Login } from './login'
 
 const rootRoute: Route = { page: 'home' }
@@ -20,6 +22,8 @@ const screens = {
   activity: Activity,
   order: Order,
   profile: Profile,
+  inbox: Inbox,
+  announcement: Announcement,
   club: Club,
   plans: Plans,
   tier: Tier,
@@ -310,6 +314,7 @@ function App() {
           <>
             {glass?.direction === 'open' && layer(glass.other, true)}
             {layer(route)}
+            {main && !sheet && !glass && <AnnouncementPopup />}
             {glass?.direction === 'close' && layer(glass.other, true)}
           </>
         )}
@@ -336,7 +341,9 @@ function App() {
               <button aria-label="بستن" className="circle dismiss" onClick={close}>
                 <Art name="close" />
               </button>
-              {[
+              {sheet.kind === 'announcementOptions' ? (
+                <AnnouncementOptions />
+              ) : [
                 'services',
                 'period',
                 'reward',
