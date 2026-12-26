@@ -1,6 +1,17 @@
 import { useState } from 'react'
-import { data, fa, fresh, money, number, pointCode, record, toman, type Plan } from './model'
-import { Art, Head, Pair, Row, Title, useApp, type Sheet } from './ui'
+import {
+  data,
+  fa,
+  fresh,
+  memberTier,
+  money,
+  number,
+  pointCode,
+  record,
+  toman,
+  type Plan,
+} from './model'
+import { Art, Head, MemberAvatar, Pair, Row, Title, useApp, type Sheet } from './ui'
 import { InboxEntry } from './announcements'
 
 const settings = [
@@ -22,13 +33,40 @@ const services = [
   ['fidibo', 'فیدیبو', 'خواندن و شنیدن کتاب'],
   ['navak', 'نواک', 'شنیدن موسیقی و آلبوم‌ها'],
 ]
+function PlanShortcut() {
+  const { a, go } = useApp()
+  const tier = memberTier(a.membership)
+  const active = tier !== 'base'
+  return (
+    <button className="plan-shortcut" data-tier={tier} onClick={() => go('plans')}>
+      {tier === 'base' && <Art name="crown" />}
+      {tier === 'plus' && <Art name="plusMembership" />}
+      {tier === 'pro' && (
+        <span className="pro-deck" aria-hidden>
+          <span />
+          <span />
+          <span>
+            <Art name="proLogo" />
+          </span>
+        </span>
+      )}
+      <b>{data.plans[tier].name}</b>
+      <strong>{active ? 'اشتراک فعال' : 'انتخاب پلاس یا پرو'}</strong>
+      <span className="member-action">
+        مدیریت اشتراک
+        <Art name={tier === 'base' ? 'proArrow' : tier === 'plus' ? 'plusChevron' : 'clubArrow'} />
+      </span>
+    </button>
+  )
+}
+
 export function Profile() {
   const { a, open, go, save, notify } = useApp()
   return (
     <>
       <Head title="پروفایل" />
       <button className="identity" onClick={() => open('personal')}>
-        <Art name="avatar" size={62} />
+        <MemberAvatar profile />
         <b>
           {a.name} <Art name="edit" />
         </b>
@@ -44,18 +82,11 @@ export function Profile() {
           <Art name="coins" />
           <b>بلوکلاب</b>
           <strong>{number(a.points)} بلور</strong>
-          <span>
+          <span className="member-action">
             دیدن پاداش‌ها <Art name="clubArrow" />
           </span>
         </button>
-        <button onClick={() => go('plans')}>
-          <Art name="crown" />
-          <b>{a.membership === 'base' ? 'بلو پرو' : data.plans[a.membership].name}</b>
-          <strong>{a.membership === 'base' ? 'انتخاب اشتراک' : 'اشتراک فعال'}</strong>
-          <span>
-            مدیریت اشتراک <Art name="proArrow" />
-          </span>
-        </button>
+        <PlanShortcut />
       </div>
       {['تنظیمات من', 'ارتباط با بلو'].map((title, i) => (
         <div key={i} className="pref">
@@ -228,26 +259,38 @@ export function Plans() {
         <p>اشتراک فعلی‌ات {data.plans[a.membership].name} است.</p>
       </div>
       {(['plus', 'pro'] as const).map((key, i) => (
-        <button key={key} className={'plan ' + key} onClick={() => go('tier', key)}>
+        <button
+          key={key}
+          className={'plan ' + key}
+          aria-current={a.membership === key || undefined}
+          onClick={() => go('tier', key)}
+        >
           <Art name={i ? 'premium' : 'plus'} />
-          <strong>{i ? 'بلو پرو' : 'بلو +'}</strong>
+          <strong>{data.plans[key].name}</strong>
           <b>{i ? 'همهٔ امکانات پلاس، به‌علاوهٔ' : 'دستیار خرید و سرمایه‌گذاری'}</b>
           <span>
             {i ? 'دستیار پیشرفته‌تر و بازگشت پول بیشتر' : 'مقایسهٔ قیمت‌ها و پرداخت قبض'}
             <br />
             {i ? 'فیلیمو، دیجی‌پلاس و ۱۵ رنگ کارت' : 'اشتراک کرفس و ۱۰ رنگ کارت'}
           </span>
-          <b>ماهانه {toman(data.plans[key].price)}</b>
+          <b>
+            ماهانه {toman(data.plans[key].price)}
+            {a.membership === key && ' · فعال'}
+          </b>
         </button>
       ))}
-      <button className="plan annual" onClick={() => go('checkout', 'annual')}>
+      <button
+        className="plan annual"
+        aria-current={a.membership === 'annual' || undefined}
+        onClick={() => go('checkout', 'annual')}
+      >
         <Art name="metal" />
         <span>ویژهٔ پرو سالانه</span>
         <strong>بلوکارت فلزی</strong>
         <p>با اشتراک سالانه می‌تونی سفارشش بدی.</p>
         <div className="between">
           <b>{toman(data.plans.annual.price)} در سال</b>
-          <b>بررسی پرو سالانه</b>
+          <b>{a.membership === 'annual' ? 'اشتراک فعال' : 'بررسی پرو سالانه'}</b>
         </div>
       </button>
     </>
@@ -269,13 +312,13 @@ export function Tier() {
   }
   return (
     <>
-      <Head title={pro ? 'بلو پرو' : 'بلو +'} />
+      <Head title={data.plans[kind].name} />
       <button
         className={'plan ' + kind}
         onClick={() => (pro ? open('period') : go('checkout', 'plus'))}
       >
         <Art name={pro ? 'premium' : 'plus'} />
-        <strong>{pro ? 'بلو پرو' : 'بلو +'}</strong>
+        <strong>{data.plans[kind].name}</strong>
         <b>{pro ? 'بازگشت پول بیشتر و سه اشتراک همراه' : 'برای خرید و سرمایه‌گذاری'}</b>
         <b>{toman(data.plans[kind].price)} در ماه</b>
         {pro && <span>انتخاب ماهانه یا سالانه</span>}
@@ -334,6 +377,7 @@ export function Checkout() {
   const [done, set] = useState(false)
   const current = a.membership === kind,
     short = a.balances[0] < plan.price * 10
+  const reviewing = current && !done
   function confirm() {
     if (current || short) return
     const next = record(
@@ -354,7 +398,7 @@ export function Checkout() {
   }
   return (
     <>
-      <Head title={done ? 'پرداخت موفق' : 'تأیید پرداخت'} />
+      <Head title={done ? 'پرداخت موفق' : reviewing ? 'اشتراک فعال' : 'تأیید پرداخت'} />
       <div className="invoice">
         <div className={'receipt-top ' + kind}>
           <Art name={annual ? 'metalCard' : plus ? 'plusCards' : 'premium'} />
@@ -369,27 +413,33 @@ export function Checkout() {
           <b>{annual ? 'سالانه' : 'ماهانه'}</b>
         </div>
         <div className="invoice-price">
-          <p>{done ? 'مبلغ پرداخت شده' : 'مبلغ قابل پرداخت'}</p>
+          <p>{done ? 'مبلغ پرداخت شده' : reviewing ? 'هزینهٔ اشتراک' : 'مبلغ قابل پرداخت'}</p>
           <strong>{toman(plan.price)}</strong>
         </div>
         <Art name="perforation" />
         <div className="invoice-info">
           <Pair label="اشتراک فعلی">{data.plans[a.membership].name}</Pair>
-          <Pair label={done ? 'شماره پیگیری' : 'اشتراک جدید'}>
-            {done ? fa(a.transactions[0].id) : plan.name + ' · ' + (annual ? 'یک‌ساله' : 'یک‌ماهه')}
-          </Pair>
+          {!reviewing && (
+            <Pair label={done ? 'شماره پیگیری' : 'اشتراک جدید'}>
+              {done ? fa(a.transactions[0].id) : plan.name + ' · ' + (annual ? 'یک‌ساله' : 'یک‌ماهه')}
+            </Pair>
+          )}
         </div>
       </div>
-      <h2>محل برداشت</h2>
-      <div className="debit">
-        <Row icon="logoBlue" title="حساب بلو" sub="برداشت خودکار از حساب" />
-        <small>
-          {done
-            ? 'اشتراک با موفقیت فعال شد.'
-            : 'با تأیید، این مبلغ به‌صورت خودکار از حساب بلو برداشت می‌شود.'}
-        </small>
-      </div>
-      {annual && (
+      {!reviewing && (
+        <>
+          <h2>محل برداشت</h2>
+          <div className="debit">
+            <Row icon="logoBlue" title="حساب بلو" sub="برداشت خودکار از حساب" />
+            <small>
+              {done
+                ? 'اشتراک با موفقیت فعال شد.'
+                : 'با تأیید، این مبلغ به‌صورت خودکار از حساب بلو برداشت می‌شود.'}
+            </small>
+          </div>
+        </>
+      )}
+      {annual && !current && (
         <p className="notice">
           مبلغ سالانه کامل پرداخت می‌شود. روزهای باقی‌ماندهٔ اشتراک ماهانه از آن کم نمی‌شود.
         </p>
@@ -440,7 +490,7 @@ export function MembershipSheet({ kind, value }: Sheet) {
               key={k}
               icon={k === 'annual' ? 'metalCard' : 'premium'}
               title={k === 'annual' ? 'سالانه · همراه با کارت فلزی' : 'ماهانه'}
-              sub={toman(data.plans[k].price)}
+              sub={toman(data.plans[k].price) + (a.membership === k ? ' · فعال' : '')}
               onClick={() => go('checkout', k)}
             />
           ))}

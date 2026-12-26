@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode, type TouchEvent } from 'react'
-import { art, data, digits, number, type Icon, type Account, type Entry } from './model'
+import { art, data, digits, memberTier, number, type Icon, type Account, type Entry } from './model'
 export const tabs = ['home', 'everyday', 'invest', 'wallet'] as const
 export type Page =
   | (typeof tabs)[number]
@@ -70,6 +70,26 @@ export function Art({
       width={size}
       height={size}
     />
+  )
+}
+export function MemberAvatar({ profile = false }: { profile?: boolean }) {
+  const { a } = useApp()
+  const tier = memberTier(a.membership)
+  return (
+    <span className="member-avatar" data-tier={tier}>
+      <span className="portrait">
+        <Art name="avatar" />
+      </span>
+      {tier !== 'base' && (
+        <>
+          <Art name={tier + (profile ? 'Ring' : 'Rim')} className="member-ring" />
+          {profile && <Art name={tier + 'Orbit'} className="member-ring" />}
+          <span className="member-badge" dir="ltr">
+            {tier.toUpperCase()}
+          </span>
+        </>
+      )}
+    </span>
   )
 }
 export function Status({ light = false, variant = '' }: { light?: boolean; variant?: string }) {

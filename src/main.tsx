@@ -2,7 +2,17 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/vazirmatn'
 import { lookup, storageKey, record, id, type Account } from './model'
-import { Art, AssistantIcon, Status, Ctx, tabs, Dock, type AppState, type Sheet, type Route } from './ui'
+import {
+  Art,
+  AssistantIcon,
+  Status,
+  Ctx,
+  tabs,
+  Dock,
+  type AppState,
+  type Sheet,
+  type Route,
+} from './ui'
 import { Overview } from './overview'
 import { Activity, Order, Details } from './payments'
 import { Profile, Club, Plans, Tier, Checkout, MembershipSheet } from './membership'
@@ -98,7 +108,17 @@ function App() {
       panel.current?.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
-    if (!replace) {
+    // A completed checkout should return to the existing profile, clearing the purchase steps.
+    if (replace) {
+      const index = stack.current.findLastIndex(
+        (entry) => entry.route.page === page && entry.route.param === param,
+      )
+      if (index >= 0) {
+        stack.current[index].scroll = 0
+        history.go(index - stack.current.length)
+        return
+      }
+    } else {
       stack.current.push({ route, scroll: panel.current?.scrollTop || 0 })
       history.pushState({ blu: stack.current.length }, '')
     }
@@ -154,11 +174,17 @@ function App() {
     }
   }, [])
   useEffect(() => {
-    function handle() {
+    function handle(event: PopStateEvent) {
       if (sheet) {
         close()
         history.pushState({ blu: stack.current.length }, '')
-      } else pop()
+      } else {
+        const depth = event.state?.blu
+        if (Number.isInteger(depth) && depth >= 0 && depth < stack.current.length) {
+          stack.current.length = depth + 1
+        }
+        pop()
+      }
     }
     window.addEventListener('popstate', handle)
     return () => window.removeEventListener('popstate', handle)
@@ -344,22 +370,22 @@ function App() {
               {sheet.kind === 'announcementOptions' ? (
                 <AnnouncementOptions />
               ) : [
-                'services',
-                'period',
-                'reward',
-                'rewards',
-                'points',
-                'settings',
-                'personal',
-                'address',
-                'theme',
-                'invite',
-                'feedback',
-                'about',
-                'campaign',
-                'logout',
-                'reset',
-              ].includes(sheet.kind) ? (
+                  'services',
+                  'period',
+                  'reward',
+                  'rewards',
+                  'points',
+                  'settings',
+                  'personal',
+                  'address',
+                  'theme',
+                  'invite',
+                  'feedback',
+                  'about',
+                  'campaign',
+                  'logout',
+                  'reset',
+                ].includes(sheet.kind) ? (
                 <MembershipSheet {...sheet} />
               ) : (
                 <Details {...sheet} />

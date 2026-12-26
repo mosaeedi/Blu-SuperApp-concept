@@ -88,6 +88,73 @@ dialog {
   border-radius: 36px;
   overflow: hidden;
 }
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+.member-avatar {
+  position: relative;
+  isolation: isolate;
+  width: 40px;
+  height: 40px;
+}
+.identity .member-avatar {
+  width: 62px;
+  height: 62px;
+}
+.member-avatar[data-tier='plus'] {
+  --tint: #86f2d1;
+  --badge: linear-gradient(#168872, #04614f);
+}
+.member-avatar[data-tier='pro'] {
+  --tint: #e0ceff;
+  --badge: linear-gradient(#7954e9, #4030b0);
+}
+.member-avatar .portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: white;
+}
+.member-ring,
+.member-avatar::before {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.member-avatar:not([data-tier='base'])::before {
+  content: '';
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, var(--tint), transparent);
+}
+.member-badge {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: 33px;
+  display: grid;
+  place-items: center;
+  height: 14px;
+  width: 34px;
+  color: white;
+  font:
+    800 8.5px/1 Inter,
+    sans-serif;
+  letter-spacing: 0.03em;
+  background: var(--badge);
+  box-shadow: 0 1.5px 4px #16356229;
+  border-radius: 20px;
+  border: 1px solid #fffffff7;
+}
+.dark .member-badge {
+  filter: invert(1) hue-rotate(180deg);
+}
 .device {
   position: relative;
   background: white;

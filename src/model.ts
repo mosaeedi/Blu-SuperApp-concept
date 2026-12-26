@@ -3,6 +3,8 @@ import art from './art.json'
 export { data, art }
 export type Icon = keyof typeof art
 export type Plan = keyof typeof data.plans
+// Billing period changes the price, but both Pro plans share one visual identity.
+export const memberTier = (plan: Plan) => (plan === 'annual' ? 'pro' : plan)
 export type Transaction = Entry & { id: string; account: number; date: string; order?: boolean }
 export type Message = {
   question: string

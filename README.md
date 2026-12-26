@@ -15,6 +15,7 @@ Open the Network URL printed by Vite on a phone connected to the same Wi-Fi. Ent
 
 * Open the monthly gold introduction to see the guide and try the assistant. Choose **بعداً می‌خونم** to leave it unread. Revisit all six announcements in **پروفایل → پیام‌های بلو**. The notification setting controls popups and leaves message history available.
 * Swipe the home story to see the cheque reminder. Tap the gift for BluClub or the avatar for settings and plans.
+* A new demo account starts on Basic. Go to **پروفایل → مدیریت اشتراک** to try Plus or Pro. Confirm the simulated payment and tap **تمام** to see the updated badge and active plan. Monthly and annual Pro share the same badge. Each phone number keeps its own plan.
 * Switch bank cards in the wallet, transfer money, pay a bill and open the new receipt. The two balances change independently.
 * Try a shop search, open a product and confirm a simulated purchase. Filter activity by category or bank.
 * Open the floating assistant. The **+** button offers conversation starters and transaction attachments. Try these messages and follow the suggested actions.

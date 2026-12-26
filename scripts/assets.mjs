@@ -30,7 +30,7 @@ const shared = {
 const wide = new Set(
   'birthday coins billReward invitation plusCards metalCard plus premium tiers metal monthlyGold loginWallet loginCode loginSuccess'.split(' '),
 )
-const medium = new Set('hotel coffee filimo cinema crown iphone mac'.split(' '))
+const medium = new Set('plusMembership hotel coffee filimo cinema crown iphone mac'.split(' '))
 for (const file of (await readdir(folder)).sort()) {
   const { name, ext } = parse(file)
   if (!['.svg', '.png'].includes(ext)) continue

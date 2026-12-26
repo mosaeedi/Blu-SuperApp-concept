@@ -2,7 +2,7 @@ import { unreadAnnouncements } from './announcements'
 import { Banner } from './banner'
 import { useState } from 'react'
 import { data, fa, gain, money, number, share, sum, total, type Transaction } from './model'
-import { Art, Row, Title, useApp, useSwipe } from './ui'
+import { Art, MemberAvatar, Row, Title, useApp, useSwipe } from './ui'
 
 export const labels: Record<string, string> = {
   send: 'انتقال پول',
@@ -96,12 +96,14 @@ export function Overview() {
   return (
     <>
       <header className="head main-head">
-        <button aria-label="پروفایل" className="avatar" onClick={() => go('profile')}>
-          <span>
-            <Art name="avatar" />
-          </span>
+        <button
+          aria-label="پروفایل"
+          aria-description={data.plans[a.membership].name}
+          className="avatar"
+          onClick={() => go('profile')}
+        >
+          <MemberAvatar />
           {unreadAnnouncements(a).length > 0 && <Art name="inboxDot" className="inbox-dot" />}
-          {['pro', 'annual'].includes(a.membership) && <Art name="pro" className="pro" />}
         </button>
         <h1>
           {
