@@ -1,3 +1,4 @@
+import { ClubEntry } from './stories'
 import { unreadAnnouncements } from './announcements'
 import { Banner } from './banner'
 import { useState } from 'react'
@@ -112,12 +113,7 @@ export function Overview() {
             ]
           }
         </h1>
-        <button className="gift" aria-label="بلوکلاب" onClick={() => go('club')}>
-          <picture>
-            <source media="(prefers-reduced-motion: reduce)" srcSet="./bluclub-gift-still.webp" />
-            <img src="./bluclub-gift.webp" width={46} height={46} alt="" draggable={false} />
-          </picture>
-        </button>
+        <ClubEntry />
       </header>
       {page === 'home' ? (
         <Home />

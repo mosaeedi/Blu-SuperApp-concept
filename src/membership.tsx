@@ -1,3 +1,4 @@
+import { ClubReplay } from './stories'
 import { useState } from 'react'
 import {
   data,
@@ -159,6 +160,7 @@ export function Club() {
         <strong>{number(a.points)}</strong>
         <b>گردش بلور</b>
       </button>
+      <ClubReplay />
       <button className="goal" onClick={() => open('reward', '2')}>
         <span className="between">
           <Art name="hotel" size={68} />

@@ -21,22 +21,27 @@ function useInbox() {
   return { unread, visit, readAll: () => read(unread) }
 }
 
+export function pendingPopup(a: Account, page: string) {
+  const item = data.announcements.find((entry) => entry.popup?.tabs.includes(page))
+  return a.alerts &&
+    item &&
+    !a.dismissedAnnouncements.includes(item.id) &&
+    !a.readAnnouncements.includes(item.id)
+    ? item
+    : undefined
+}
+
 export function AnnouncementPopup() {
   const { a, save, route } = useApp()
   const { visit } = useInbox()
   const dialog = useRef<HTMLDialogElement>(null)
-  const item = data.announcements.find((entry) => entry.popup?.tabs.includes(route.page))
-  const show =
-    a.alerts &&
-    item &&
-    !a.dismissedAnnouncements.includes(item.id) &&
-    !a.readAnnouncements.includes(item.id)
+  const item = pendingPopup(a, route.page)
   useLayoutEffect(() => {
     const node = dialog.current
     node?.showModal()
     return () => node?.close()
-  }, [show])
-  if (!show || !item?.popup) return null
+  }, [item])
+  if (!item?.popup) return null
 
   const dismiss = () => {
     save({ dismissedAnnouncements: [...a.dismissedAnnouncements, item.id] })

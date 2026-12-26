@@ -27,6 +27,7 @@ export type Account = typeof data.profile & {
   reminder: boolean
   orderCancelled: boolean
   alerts: boolean
+  seenClubStories: string[]
   readAnnouncements: string[]
   dismissedAnnouncements: string[]
   privacy: boolean
@@ -62,6 +63,7 @@ export function fresh(): Account {
     reminder: false,
     orderCancelled: false,
     alerts: true,
+    seenClubStories: [],
     readAnnouncements: [],
     dismissedAnnouncements: [],
     privacy: false,

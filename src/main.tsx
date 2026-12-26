@@ -22,6 +22,8 @@ import './overview.css'
 import './banner.css'
 import './details.css'
 import './chat.css'
+import { ClubViewer } from './stories'
+import './stories.css'
 
 import { Announcement, AnnouncementPopup, Inbox, AnnouncementOptions } from './announcements'
 import './announcements.css'
@@ -347,6 +349,8 @@ function App() {
         <div className="indicator" />
         <dialog
           ref={modal}
+          className={sheet?.kind === 'story' ? 'story-modal' : undefined}
+          aria-label={sheet?.kind === 'story' ? 'تازه‌های بلوکلاب' : undefined}
           onCancel={(e) => {
             e.preventDefault()
             close()
@@ -355,7 +359,9 @@ function App() {
             if (e.target === e.currentTarget) close()
           }}
         >
-          {sheet && (
+          {sheet?.kind === 'story' ? (
+            <ClubViewer start={Number(sheet.value)} />
+          ) : sheet && (
             <div className="sheet" key={sheet.kind + sheet.value}>
               <div
                 className="handle"
