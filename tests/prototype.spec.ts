@@ -351,3 +351,36 @@ test('edit phone, expire, resend and enter the verified account', async ({ page:
   await click(p, 'ورود به بلو')
   await expect(p.locator('.home')).toBeVisible()
 })
+
+test('AI cards type together, overlap the action and settle without replaying on scroll', async ({
+  page: p,
+}) => {
+  await login(p)
+  for (const tab of ['کیف پول', 'سرمایه', 'روزمره']) {
+    await click(p, tab)
+    const card = p.locator('.ai-banner')
+    await card.scrollIntoViewIfNeeded()
+    await expect(card.locator('b .typing')).toBeVisible()
+    await expect(card.locator('small .typing')).toBeVisible()
+    await expect(card.locator('.banner-action .typing')).toBeVisible()
+    await expect(card.locator('small .typing')).toBeVisible({ timeout: 300 })
+    await expect(card).toHaveClass(/done/)
+    const lines = await card.locator('.typed').allTextContents()
+    expect(lines.join(' ')).toBe(await card.getAttribute('aria-label'))
+    await p.locator('.primary-page').evaluate((el) => (el.scrollTop = el.scrollHeight))
+    await card.scrollIntoViewIfNeeded()
+    await expect(card).toHaveClass(/done/)
+  }
+})
+test('reduced motion presents the complete AI card and opens the wallet question', async ({
+  page: p,
+}) => {
+  await p.emulateMedia({ reducedMotion: 'reduce' })
+  await login(p)
+  await click(p, 'کیف پول')
+  const card = p.locator('.ai-banner')
+  await expect(card).toHaveClass(/done/)
+  await expect(card).toContainText('مرور هزینه‌ها با دستیار بلو')
+  await card.click()
+  await visible(p, 'این ماه بیشتر کجا خرج کردم؟')
+})

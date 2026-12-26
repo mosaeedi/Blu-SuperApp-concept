@@ -9,6 +9,7 @@ import { Profile, Club, Plans, Tier, Checkout, MembershipSheet } from './members
 import { Chat, Recent } from './chat'
 import './styles.css'
 import './overview.css'
+import './banner.css'
 import './details.css'
 import './chat.css'
 

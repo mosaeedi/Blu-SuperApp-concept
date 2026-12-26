@@ -230,34 +230,6 @@ export function Dock() {
     </nav>
   )
 }
-export function Banner({
-  title,
-  body,
-  cta,
-  question,
-}: {
-  title: string
-  body: string
-  cta: string
-  question: string
-}) {
-  const { ask } = useApp()
-  return (
-    <button className="ai-banner" onClick={() => ask(question)}>
-      <Art name="wave1" className="wave" />
-      <Art name="wave2" className="wave" />
-      <b>
-        <AssistantIcon size={18} />
-        {title}
-      </b>
-      <small>{body}</small>
-      <span>
-        {cta}
-        <Art name="aiArrow" />
-      </span>
-    </button>
-  )
-}
 export function BankChoice({ bank, set }: { bank: number; set: (n: number) => void }) {
   return (
     <div className="segments">

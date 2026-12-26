@@ -1,6 +1,7 @@
+import { Banner } from './banner'
 import { useState } from 'react'
 import { data, fa, gain, money, number, share, sum, total, type Transaction } from './model'
-import { Art, Banner, Row, Title, useApp, useSwipe } from './ui'
+import { Art, Row, Title, useApp, useSwipe } from './ui'
 
 export const labels: Record<string, string> = {
   send: 'انتقال پول',
