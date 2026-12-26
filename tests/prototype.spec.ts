@@ -36,6 +36,25 @@ test.beforeEach(async ({ page }) => {
   })
   await page.goto('/')
 })
+test('Home and BluClub badges use the same frosted mark as the AI button', async ({ page: p }) => {
+  await login(p)
+  const artwork = new URL('/art/frostedAssistant.webp', p.url()).href
+  await expect(p.locator('link[rel="icon"]')).toHaveJSProperty('href', artwork)
+  async function checkIcon(parent: string, size: number) {
+    const icon = p.locator(parent + ' .assistant-icon')
+    await expect(icon).toBeVisible()
+    await expect(icon).toHaveCSS('background-image', `url("${artwork}")`)
+    await expect(icon).toHaveCSS('width', size + 'px')
+    await expect(icon).toHaveCSS('height', size + 'px')
+  }
+  await checkIcon('.ai-tab', 32)
+  await checkIcon('.ask-badge', 20)
+  await click(p, 'داستان بعدی')
+  await expect(p.locator('.ask-badge')).toHaveText('دستیار بلو')
+  await checkIcon('.ask-badge', 20)
+  await click(p, 'بلوکلاب')
+  await checkIcon('.earn', 18)
+})
 test('OTP, profile persistence, isolation and reset', async ({ page: p }) => {
   await login(p, '+44 (20) ۰۹۱۲', true)
   await click(p, 'پروفایل')

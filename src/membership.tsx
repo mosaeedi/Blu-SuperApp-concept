@@ -11,7 +11,7 @@ import {
   toman,
   type Plan,
 } from './model'
-import { Art, Head, MemberAvatar, Pair, Row, Title, useApp, type Sheet } from './ui'
+import { Art, AssistantIcon, Head, MemberAvatar, Pair, Row, Title, useApp, type Sheet } from './ui'
 import { InboxEntry } from './announcements'
 
 const settings = [
@@ -214,7 +214,7 @@ export function Club() {
       <button className="earn" onClick={() => open('bill')}>
         <Art name="billReward" />
         <small>
-          <Art name="clubAi" /> دستیار بلوکلاب
+          <AssistantIcon size={18} /> دستیار بلوکلاب
         </small>
         <b>۸۰ بلور هدیه</b>
         <small>با اولین پرداخت موفق قبض در بلو</small>

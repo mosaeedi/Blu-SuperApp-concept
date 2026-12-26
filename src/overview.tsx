@@ -2,7 +2,7 @@ import { unreadAnnouncements } from './announcements'
 import { Banner } from './banner'
 import { useState } from 'react'
 import { data, fa, gain, money, number, share, sum, total, type Transaction } from './model'
-import { Art, MemberAvatar, Row, Title, useApp, useSwipe } from './ui'
+import { Art, AssistantIcon, MemberAvatar, Row, Title, useApp, useSwipe } from './ui'
 
 export const labels: Record<string, string> = {
   send: 'انتقال پول',
@@ -144,7 +144,7 @@ function Home() {
       <div className="hero" {...swipe}>
         <div className="story" key={String(second)}>
           <button className="ask-badge" onClick={() => ask()}>
-            <Art name="petal" />
+            <AssistantIcon size={20} />
             {second ? 'دستیار بلو' : 'دستیار سرمایه'}
           </button>
           {second ? (

@@ -10,6 +10,13 @@ await mkdir(out, { recursive: true })
 const art = {}
 // Keep existing action IDs and saved shortcuts while sharing the latest Figma artwork.
 const shared = {
+  // The legacy assistant SVG exports lose their glass layers at small sizes.
+  ai: 'frostedAssistant',
+  assistant: 'frostedAssistant',
+  clubAi: 'frostedAssistant',
+  iris: 'frostedAssistant',
+  petal: 'frostedAssistant',
+  thinking: 'frostedAssistant',
   b: 'bluBank',
   send: 'transfer',
   bills: 'bill',

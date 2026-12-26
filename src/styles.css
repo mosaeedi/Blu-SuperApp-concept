@@ -171,6 +171,7 @@ dialog {
   filter: invert(0.91) hue-rotate(180deg);
 }
 .dark img,
+.dark .earn .assistant-icon,
 .dark .login,
 .dark .hero,
 .dark .plan,
