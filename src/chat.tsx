@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { data, fa, fee, gain, money, number, share, sum, total, type Message } from './model'
 import { answer, starters, examples } from './assistant'
-import { Art, Head, Pair, Row, useApp } from './ui'
+import { Art, AssistantIcon, Head, Pair, Row, useApp } from './ui'
 import { TxRow } from './overview'
 
 const defaults = [
@@ -49,7 +49,7 @@ export function Recent() {
           .filter((t) => !t.id.startsWith('support'))
           .map((t) => (
             <button key={t.id} onClick={() => go('chat', t.id)}>
-              <Art name="iris" />
+              <AssistantIcon size={34} />
               <span className="grow">
                 <b>{t.messages[0].question}</b>
                 <small>{t.messages.at(-1)?.answer}</small>
@@ -437,7 +437,7 @@ export function Chat() {
         {!active ? (
           <div className="welcome">
             <div className="orb">
-              <Art name="iris" />
+              <AssistantIcon size={40} />
             </div>
             <h1>سلام، چطور می‌تونم کمکت کنم؟</h1>
             <Suggestions />
@@ -457,7 +457,7 @@ export function Chat() {
                 </div>
                 {pending && i === messages.length - 1 ? (
                   <div role="status" className="thinking">
-                    <Art name="thinking" size={18} />
+                    <AssistantIcon size={18} />
                     {loading[m.kind] || 'در حال بررسی'}
                     <span>…</span>
                   </div>

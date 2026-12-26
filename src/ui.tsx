@@ -33,6 +33,15 @@ export type AppState = {
 }
 export const Ctx = createContext<AppState>(null!)
 export const useApp = () => useContext(Ctx)
+export function AssistantIcon({ size }: { size: number }) {
+  return (
+    <span
+      className="assistant-icon"
+      aria-hidden="true"
+      style={{ width: size, height: size, backgroundImage: `url(${art.frostedAssistant})` }}
+    />
+  )
+}
 export function Art({
   name,
   size,
@@ -216,7 +225,7 @@ export function Dock() {
         })}
       </div>
       <button className="ai-tab" onClick={() => ask()} aria-label="دستیار بلو">
-        <Art name="assistant" />
+        <AssistantIcon size={32} />
       </button>
     </nav>
   )
@@ -238,7 +247,7 @@ export function Banner({
       <Art name="wave1" className="wave" />
       <Art name="wave2" className="wave" />
       <b>
-        <Art name="ai" />
+        <AssistantIcon size={18} />
         {title}
       </b>
       <small>{body}</small>

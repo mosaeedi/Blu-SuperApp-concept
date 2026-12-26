@@ -67,14 +67,14 @@
   display: grid;
   place-items: center;
   margin: auto;
-  background: linear-gradient(135deg, #fffffff2, #e2eefff2);
+  background: linear-gradient(135deg, #fffffff2, #e2eefff2 71.429%);
   border: 2px solid white;
   border-radius: 50%;
   width: 76px;
   height: 76px;
   box-shadow: 0 12px 28px #2b66e82e;
 }
-.orb img {
+.orb .assistant-icon {
   animation: breathe 3s ease-in-out infinite;
 }
 .welcome h1,
@@ -266,10 +266,10 @@
   align-items: center;
   gap: 6px;
 }
-.thinking img {
+.thinking .assistant-icon {
   animation: rotate 1.1s linear infinite;
 }
-.thinking span {
+.thinking span:last-child {
   animation: fade 0.65s infinite alternate;
 }
 @keyframes rotate {

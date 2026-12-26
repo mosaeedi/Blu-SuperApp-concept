@@ -464,7 +464,15 @@ textarea::placeholder {
   display: grid;
   place-items: center;
 }
-.ai-tab img {
+/* Shared crop of the padded PNG from Figma's AI Tab and Iris orb. */
+.assistant-icon {
+  display: inline-block;
+  flex: none;
+  background-size: 127.69%;
+  background-position: 44.45% 55.55%;
+  background-repeat: no-repeat;
+}
+.ai-tab .assistant-icon {
   animation: breathe 4s ease-in-out infinite;
 }
 .mini-logo,
@@ -510,7 +518,7 @@ textarea::placeholder {
   bottom: -16px;
 }
 .ai-banner b,
-.ai-banner span {
+.ai-banner > span {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -522,7 +530,7 @@ textarea::placeholder {
   font-size: 10.7px;
   color: #526782;
 }
-.ai-banner span {
+.ai-banner > span {
   justify-content: center;
   color: var(--blue);
   border: 1px solid white;
