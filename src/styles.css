@@ -434,9 +434,9 @@ textarea::placeholder {
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .tabs,
   .ai-tab {
-    background: linear-gradient(155deg, #ffffffdc, #e4f2ff91 55%, #f7f8ffbd);
-    -webkit-backdrop-filter: blur(22px) saturate(155%);
-    backdrop-filter: blur(22px) saturate(155%);
+    background: linear-gradient(155deg, #ffffff78, #e4f2ff30 55%, #f7f8ff59);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
   }
 }
 .tabs {
@@ -455,10 +455,10 @@ textarea::placeholder {
   align-items: center;
   gap: 2px;
   padding-top: 7px;
-  color: #506d87;
+  color: #415c76;
 }
 .tabs button[aria-current] {
-  color: #236fd5;
+  color: #155ebd;
   font-weight: 700;
 }
 .tabs button[aria-current]:after {
