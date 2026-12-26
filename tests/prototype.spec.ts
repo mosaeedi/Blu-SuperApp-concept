@@ -86,7 +86,12 @@ test('glass expands from the AI button and respects reduced motion', async ({ pa
     await expect(p.locator(target)).toHaveCSS('backdrop-filter', /blur/)
   }
   await click(p, 'دستیار بلو')
-  await expect(p.locator('.chat-opening')).toHaveCSS('clip-path', /^circle/)
+  const opening = p.locator('.chat-opening')
+  await expect(opening).toHaveCSS('clip-path', 'none')
+  expect(await opening.evaluate((el) => getComputedStyle(el, '::before').animationName)).toBe(
+    'glass-lens',
+  )
+  await expect(p.locator('.tab-underlay')).toHaveCSS('filter', 'none')
   await expect(p.locator('.flying-icon')).toBeVisible()
   await expect(p.locator('.tab-underlay[inert] .scroller')).toHaveJSProperty('scrollTop', 90)
   await expect(p.locator('.tab-underlay')).toHaveCount(0)

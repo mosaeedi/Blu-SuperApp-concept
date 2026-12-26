@@ -182,10 +182,10 @@ function App() {
     const [x, y] = center(dock)
     const [endX, endY] = center(orb)
     const radius = Math.hypot(page.offsetWidth / 2, Math.max(endY, page.offsetHeight - endY)) + 48
-    for (const [key, value] of Object.entries({ x, y, endX, endY, radius })) {
+    for (const [key, value] of Object.entries({ x, y, endX, endY })) {
       page.style.setProperty('--glass-' + key, value + 'px')
     }
-    page.style.setProperty('--glass-start', String(25 / radius))
+    page.style.setProperty('--glass-scale', String(radius / 160))
   }, [underlay])
   function ask(q?: string) {
     go('chat', id() + (q ? '|' + q : ''))

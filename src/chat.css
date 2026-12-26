@@ -1,7 +1,8 @@
 .chat,
 .recent,
 .support {
-  background: linear-gradient(180deg, #d9e5f3, #f5f7fa 22%, #eef3f8);
+  --chat-surface: linear-gradient(180deg, #d9e5f3, #f5f7fa 22%, #eef3f8);
+  background: var(--chat-surface);
 }
 .conversation {
   isolation: isolate;
@@ -356,7 +357,14 @@
 .tab-underlay {
   position: absolute;
   inset: 0;
-  animation: glass-blur 475ms 115ms ease-in-out forwards;
+}
+.tab-underlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #d3e6ff99;
+  animation: fade 390ms 90ms ease-in-out both;
 }
 .tab-underlay .ai-tab .assistant-icon,
 .chat-opening .orb .assistant-icon {
@@ -368,35 +376,45 @@
 .page.chat.chat-opening {
   z-index: 4;
   overflow: hidden;
-  animation: glass-expand 860ms both;
+  background: transparent;
 }
+/* Scale one small lens. The chat surface fades over it without masking or
+   filtering either full-screen page on every frame. */
 .chat-opening::before,
-.chat-opening .flying-icon {
+.chat-opening::after {
+  content: '';
   position: absolute;
   pointer-events: none;
-  left: 0;
-  top: 0;
-  z-index: 3;
+  inset: 0;
+  z-index: -1;
 }
 .chat-opening::before {
-  content: '';
-  width: calc(2 * var(--glass-radius));
-  height: calc(2 * var(--glass-radius));
-  margin: calc(-1 * var(--glass-radius));
+  width: 320px;
+  height: 320px;
+  inset: -160px auto auto -160px;
   border-radius: 50%;
   background:
     radial-gradient(closest-side, transparent 62%, #ffffff21 88%, #9ac9ff75 95%, white 99.7%),
     radial-gradient(circle at 30% 27%, #52dfffad, transparent 49%),
     radial-gradient(circle at 76% 62%, #ae88ffb5, transparent 50%),
-    radial-gradient(circle at 46% 64%, #387fff91, transparent 46%);
-  animation:
-    glass-lens 695ms 85ms ease-in-out both,
-    glass-light 710ms both;
+    radial-gradient(circle at 46% 64%, #387fff91, transparent 46%), #e8f1ff;
+  will-change: transform;
+  animation: glass-lens 780ms both;
+}
+.chat-opening::after {
+  background: var(--chat-surface);
+  animation: glass-expand 860ms both;
 }
 .chat-opening .flying-icon {
   display: flex;
   margin: -20px;
-  filter: drop-shadow(0 0 14px white);
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  border-radius: 50%;
+  background: radial-gradient(white, transparent 70%);
   animation: glass-flight 680ms ease-in-out both;
 }
 .chat-opening .flying-icon .assistant-icon {
@@ -427,41 +445,26 @@
 .chat-opening .welcome .prompts button:nth-child(3) {
   animation-delay: 584ms;
 }
-@keyframes glass-blur {
-  to {
-    filter: blur(12px);
-  }
-}
 @keyframes glass-expand {
-  0% {
-    clip-path: circle(30px at var(--glass-x) var(--glass-y));
+  0%,
+  46% {
+    opacity: 0;
   }
-  9.884% {
-    clip-path: circle(25px at var(--glass-x) var(--glass-y));
-    animation-timing-function: ease-in-out;
-  }
-  90.698%,
+  81%,
   100% {
-    clip-path: circle(var(--glass-radius) at var(--glass-endX) var(--glass-endY));
+    opacity: 1;
   }
 }
 @keyframes glass-lens {
   from {
-    transform: translate3d(var(--glass-x), var(--glass-y), 0) scale(var(--glass-start));
+    transform: translate3d(var(--glass-x), var(--glass-y), 0) scale(0.1875);
+  }
+  11% {
+    transform: translate3d(var(--glass-x), var(--glass-y), 0) scale(0.15625);
+    animation-timing-function: ease-in-out;
   }
   to {
-    transform: translate3d(var(--glass-endX), var(--glass-endY), 0);
-  }
-}
-@keyframes glass-light {
-  0%,
-  12%,
-  100% {
-    opacity: 0;
-  }
-  32%,
-  61% {
-    opacity: 1;
+    transform: translate3d(var(--glass-endX), var(--glass-endY), 0) scale(var(--glass-scale));
   }
 }
 @keyframes glass-flight {
