@@ -630,9 +630,32 @@ test('gift and story have independent targets on every tab', async ({ page: p })
   }
 })
 
+test('soft focus rotates covers without marking them seen and opens the visible story', async ({ page: p }) => {
+  await login(p)
+  const entry = p.locator('.story-entry')
+  const cover = entry.locator('img:first-child')
+  await expect(cover).toHaveAttribute('src', './stories/lamiz-cover.webp')
+  await expect(cover).toHaveAttribute('src', './stories/crystals-cover.webp', { timeout: 5500 })
+  await entry.tap()
+  await visible(p, '۸۰ بلور هدیه بگیر')
+  await click(p, 'بستن')
+  await expect(cover).toHaveAttribute('src', './stories/lamiz-cover.webp')
+
+  // Hold the next dissolve just past its midpoint to exercise taps during the transition.
+  await entry.locator('.story-covers.ready').waitFor()
+  await entry.evaluate((el) => {
+    for (const animation of el.getAnimations({ subtree: true })) {
+      animation.pause()
+      animation.currentTime = 2460 + 410
+    }
+  })
+  await entry.tap()
+  await visible(p, '۸۰ بلور هدیه بگیر')
+})
+
 test('one cover follows unread stories and BluClub replays the set', async ({ page: p }) => {
   await login(p)
-  const cover = p.locator('.story-entry img')
+  const cover = p.locator('.story-entry img:first-child')
   await expect(cover).toHaveAttribute('src', './stories/lamiz-cover.webp')
   await click(p, 'تازه‌های بلوکلاب')
   await visible(p, 'امروز لمیز مهمون مایی')
@@ -661,6 +684,7 @@ test('one cover follows unread stories and BluClub replays the set', async ({ pa
 test('reduced motion, single action layout and first bill destination', async ({ page: p }) => {
   await p.emulateMedia({ reducedMotion: 'reduce' })
   await login(p)
+  await expect(p.locator('.story-covers.ready .incoming-cover')).toHaveCSS('animation-name', 'none')
   await click(p, 'تازه‌های بلوکلاب')
   await expect(p.locator('.elapsed')).toHaveCSS('animation-name', 'none')
   for (const [width, height] of [[360, 630], [390, 844], [430, 930]]) {
@@ -707,5 +731,5 @@ test('slow artwork does not lose story progress when moving on immediately', asy
   await visible(p, '۸۰ بلور هدیه بگیر')
   await expect(p.locator('.elapsed')).toHaveCSS('animation-play-state', 'running')
   await click(p, 'بستن')
-  await expect(p.locator('.story-entry img')).toHaveAttribute('src', './stories/cinema-cover.webp')
+  await expect(p.locator('.story-entry img:first-child')).toHaveAttribute('src', './stories/cinema-cover.webp')
 })

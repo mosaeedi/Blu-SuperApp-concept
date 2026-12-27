@@ -27,22 +27,50 @@ function useNextStory() {
   const { a, open } = useApp()
   const next = stories.findIndex((story) => !a.seenClubStories.includes(story.id))
   const index = Math.max(0, next)
-  return { story: stories[index], play: () => open('story', String(index)), replay: next === -1 }
+  return { index, story: stories[index], play: () => open('story', String(index)), replay: next === -1 }
+}
+
+function StoryButton({ start }: { start: number }) {
+  const { open } = useApp()
+  const [current, setCurrent] = useState(start)
+  const [loaded, setLoaded] = useState<number>()
+  const incoming = useRef<HTMLImageElement>(null)
+  const next = (current + 1) % stories.length
+
+  function playVisible() {
+    // During a dissolve, open whichever cover is more visible.
+    const showingNext = incoming.current && Number(getComputedStyle(incoming.current).opacity) >= 0.5
+    open('story', String(showingNext ? next : current))
+  }
+
+  return (
+    <button className="story-entry" aria-label="تازه‌های بلوکلاب" onClick={playVisible}>
+      <span key={current} className={'story-covers' + (loaded === next ? ' ready' : '')}>
+        <img alt="" src={cover(stories[current])} />
+        {stories.length > 1 && (
+          <img
+            className="incoming-cover"
+            ref={incoming}
+            alt=""
+            src={cover(stories[next])}
+            onLoad={() => setLoaded(next)}
+            onAnimationEnd={() => setCurrent(next)}
+          />
+        )}
+      </span>
+    </button>
+  )
 }
 
 export function ClubEntry() {
-  const { go } = useApp()
-  const { story, play } = useNextStory()
+  const { go, a } = useApp()
+  const { story, index } = useNextStory()
   return (
     <div className="club-entry" dir="ltr">
       <button className="gift" aria-label="بلوکلاب" onClick={() => go('club')}>
         <Art name="clubWrapped" />
       </button>
-      {story && (
-        <button className="story-entry" aria-label="تازه‌های بلوکلاب" onClick={play}>
-          <img alt="" src={cover(story)} />
-        </button>
-      )}
+      {story && <StoryButton key={a.seenClubStories.join(',')} start={index} />}
     </div>
   )
 }
