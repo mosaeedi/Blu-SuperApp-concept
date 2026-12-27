@@ -697,3 +697,15 @@ test('stories pause on hold, advance at eight seconds and finish back on the sam
   await expect(p.locator('.story-modal')).not.toBeVisible({ timeout: 10000 })
   await expect(p.locator('.invest .main-head .gift')).toBeVisible()
 })
+
+test('slow artwork does not lose story progress when moving on immediately', async ({ page: p }) => {
+  await login(p)
+  await p.route('**/stories/lamiz.webp', () => {})
+  await click(p, 'تازه‌های بلوکلاب')
+  await expect(p.locator('.elapsed')).toHaveCSS('animation-play-state', 'paused')
+  await click(p, 'استوری بعدی')
+  await visible(p, '۸۰ بلور هدیه بگیر')
+  await expect(p.locator('.elapsed')).toHaveCSS('animation-play-state', 'running')
+  await click(p, 'بستن')
+  await expect(p.locator('.story-entry img')).toHaveAttribute('src', './stories/cinema-cover.webp')
+})

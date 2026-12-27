@@ -117,9 +117,9 @@ export function ClubViewer({ start }: { start: number }) {
     return () => document.removeEventListener('visibilitychange', changed)
   }, [])
   useEffect(() => {
-    if (ready && !a.seenClubStories.includes(s.id))
-      save({ seenClubStories: [...a.seenClubStories, s.id] })
-  }, [s, ready, a.seenClubStories, save])
+    // The text and actions are available immediately. Only autoplay waits for the image.
+    if (!a.seenClubStories.includes(s.id)) save({ seenClubStories: [...a.seenClubStories, s.id] })
+  }, [s.id, a.seenClubStories, save])
   function move(delta: number) {
     const target = index + delta
     if (target >= stories.length) return close()
