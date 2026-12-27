@@ -128,6 +128,44 @@ test('tab changes preserve the dock, AI button and continuous icon animation', a
   }
   await original.dispose()
 })
+test('tab changes keep the header and story rotation in place while only the content slides', async ({ page: p }) => {
+  await login(p)
+  const header = p.locator('.main-head')
+  await header.locator('.story-covers.ready').waitFor()
+  const original = await header.evaluateHandle((head) => {
+    const rotation = head.querySelector('.incoming-cover')!.getAnimations()[0]
+    // Keep this cover on screen so a natural end of the loop cannot mask a restart.
+    for (const animation of head.getAnimations({ subtree: true })) animation.pause()
+    return {
+      head,
+      buttons: [...head.querySelectorAll('button')],
+      rotation,
+    }
+  })
+  const bounds = await header.boundingBox()
+  for (const [tab, title] of [
+    ['کیف پول', 'کیف پول'],
+    ['سرمایه', 'سرمایه'],
+    ['روزمره', 'هر روز با بلو'],
+    ['خانه', 'خانه'],
+  ]) {
+    await click(p, tab)
+    await expect(header.locator('h1')).toHaveText(title)
+    await expect(p.locator('.page')).toHaveCSS('animation-name', 'none')
+    await expect(p.locator('.primary-page > .content')).toHaveCSS('animation-name', 'enter')
+    expect(
+      await header.evaluate(
+        (head, prev) =>
+          head === prev.head &&
+          prev.buttons.every((button) => head.contains(button)) &&
+          head.querySelector('.incoming-cover')!.getAnimations()[0] === prev.rotation,
+        original,
+      ),
+    ).toBe(true)
+    expect(await header.boundingBox()).toEqual(bounds)
+  }
+  await original.dispose()
+})
 test('glass expands from the AI button and respects reduced motion', async ({ page: p }) => {
   await login(p)
   await p.locator('.home .scroller').evaluate((el) => (el.scrollTop = 90))

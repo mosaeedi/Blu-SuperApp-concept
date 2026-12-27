@@ -448,7 +448,7 @@
 }
 /* Reverse the lens and icon on a shorter timeline. The tab stays still
    underneath, including its dock, until the icon has landed. */
-.glass-return .page,
+.glass-return .primary-page > .content,
 .glass-return .dock {
   animation: none;
 }
