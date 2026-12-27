@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { pendingPopup } from './announcements'
 import { data, fa } from './model'
 import { Art, useApp } from './ui'
 
@@ -21,133 +20,42 @@ type Story = {
   reward: string | null
 }
 const stories: Story[] = data.clubStories
-const badges = stories.slice(0, 3)
 const cover = (story: Story) => './stories/' + story.image + '-cover.webp'
 const artwork = (story: Story) => './stories/' + story.image + '.webp'
 
-// The gift and covers share a single tap target. Keep the reveal independent
-// of tab remounts, and wait for the welcome promotion to leave the screen.
+function useNextStory() {
+  const { a, open } = useApp()
+  const next = stories.findIndex((story) => !a.seenClubStories.includes(story.id))
+  const index = Math.max(0, next)
+  return { story: stories[index], play: () => open('story', String(index)), replay: next === -1 }
+}
+
 export function ClubEntry() {
-  const { a, phone, route, go, open } = useApp()
-  const unseen = stories.findIndex((s) => !a.seenClubStories.includes(s.id))
-  const blocked = !!pendingPopup(a, route.page)
-  const key = 'blu-intro:' + phone + ':' + stories.map((s) => s.id).join(',')
-  const [intro, setIntro] = useState(
-    () =>
-      unseen >= 0 &&
-      !sessionStorage.getItem(key) &&
-      !matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
-  const canvas = useRef<HTMLCanvasElement>(null)
-  const [unwrapped, setUnwrapped] = useState(false)
-  useEffect(() => {
-    if (!intro || blocked || !canvas.current) return
-    const node = canvas.current
-    const ctx = node.getContext('2d')!
-    const sprite = new Image()
-    sprite.src = './stories/unwrap.webp'
-    let disposed = false,
-      raf = 0
-    const covers = badges.map((s) => {
-      const image = new Image()
-      image.src = cover(s)
-      return image.decode()
-    })
-    Promise.all([sprite.decode(), ...covers])
-      .then(() => {
-        if (disposed) return
-        const start = performance.now() + 320
-        node.classList.add('ready')
-        let fading = false
-        sessionStorage.setItem(key, '1')
-        function draw(now: number) {
-          const t = now - start
-          const progress = Math.min(1, Math.max(0, (t + 90) / 860))
-          const frame = Math.round(159 * progress ** 2 * (3 - 2 * progress))
-          ctx.clearRect(0, 0, 144, 144)
-          ctx.drawImage(
-            sprite,
-            (frame % 16) * 144,
-            Math.floor(frame / 16) * 144,
-            144,
-            144,
-            0,
-            0,
-            144,
-            144,
-          )
-          if (t >= 650 && !fading) {
-            fading = true
-            setUnwrapped(true)
-          }
-          if (t < 770) raf = requestAnimationFrame(draw)
-        }
-        draw(performance.now())
-      })
-      .catch(() => {
-        if (!disposed) setIntro(false)
-      })
-    return () => {
-      disposed = true
-      cancelAnimationFrame(raf)
-    }
-  }, [blocked, intro, key])
-  if (unseen < 0)
-    return (
-      <button className="gift" aria-label="بلوکلاب" onClick={() => go('club')}>
-        <img src="./bluclub-gift-still.webp" alt="" />
-      </button>
-    )
+  const { go } = useApp()
+  const { story, play } = useNextStory()
   return (
-    <button
-      aria-label="تازه‌های بلوکلاب"
-      className={'story-entry' + (intro ? ' introducing' : '') + (unwrapped ? ' unwrapped' : '')}
-      onClick={() => {
-        setIntro(false)
-        open('story', String(unseen))
-      }}
-      dir="ltr"
-    >
-      {intro && (
-        <span className="gift">
-          <canvas width="144" height="144" ref={canvas} />
-        </span>
+    <div className="club-entry" dir="ltr">
+      <button className="gift" aria-label="بلوکلاب" onClick={() => go('club')}>
+        <Art name="clubWrapped" />
+      </button>
+      {story && (
+        <button className="story-entry" aria-label="تازه‌های بلوکلاب" onClick={play}>
+          <img alt="" src={cover(story)} />
+        </button>
       )}
-      {[...badges.slice(1), badges[0]].map((s, i) => (
-        <img
-          src={cover(s)}
-          alt=""
-          key={s.id}
-          draggable={false}
-          style={{
-            zIndex: badges.length - i,
-            transitionDelay: 40 + i * 155 + 'ms',
-          }}
-          onTransitionEnd={i === badges.length - 1 ? () => setIntro(false) : undefined}
-        />
-      ))}
-    </button>
+    </div>
   )
 }
 
 export function ClubReplay() {
-  const { open } = useApp()
-  if (!stories.length) return null
+  const { story, play, replay } = useNextStory()
+  if (!story) return null
   return (
-    <section className="club-replay">
-      <div className="between">
-        <h2>تازه‌های بلوکلاب</h2>
-        <button onClick={() => open('story', '0')}>پخش همه</button>
-      </div>
-      <div>
-        {stories.map((s, i) => (
-          <button key={s.id} onClick={() => open('story', String(i))}>
-            <img alt="" src={cover(s)} />
-            {s.label}
-          </button>
-        ))}
-      </div>
-    </section>
+    <button className="club-replay" onClick={play}>
+      <img alt="" src={cover(story)} />
+      <strong>تازه‌های بلوکلاب</strong>
+      <span>{replay ? 'پخش دوباره' : 'تماشا'}</span>
+    </button>
   )
 }
 
@@ -192,7 +100,7 @@ function StoryDetail({ story: s, back }: { story: Story; back: () => void }) {
 }
 
 export function ClubViewer({ start }: { start: number }) {
-  const { a, save, go, close } = useApp()
+  const { a, save, close } = useApp()
   const [index, setIndex] = useState(start)
   const [detail, setDetail] = useState(false)
   const [holding, setHolding] = useState(false)
@@ -218,12 +126,6 @@ export function ClubViewer({ start }: { start: number }) {
     if (target < 0) return
     setReady(false)
     setIndex(target)
-  }
-  function skip() {
-    save({
-      seenClubStories: [...new Set([...a.seenClubStories, ...stories.map((s) => s.id)])],
-    })
-    go('club')
   }
   function end(e: PointerEvent<HTMLButtonElement>, delta: number) {
     setHolding(false)
@@ -307,9 +209,6 @@ export function ClubViewer({ start }: { start: number }) {
       ))}
       <button className="story-action" onClick={() => setDetail(true)}>
         {s.action}
-      </button>
-      <button className="story-skip" onClick={skip}>
-        رد کردن و رفتن به بلوکلاب
       </button>
     </div>
   )

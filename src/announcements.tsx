@@ -21,7 +21,7 @@ function useInbox() {
   return { unread, visit, readAll: () => read(unread) }
 }
 
-export function pendingPopup(a: Account, page: string) {
+function pendingPopup(a: Account, page: string) {
   const item = data.announcements.find((entry) => entry.popup?.tabs.includes(page))
   return a.alerts &&
     item &&

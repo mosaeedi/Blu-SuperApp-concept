@@ -150,7 +150,7 @@ dialog {
   background: var(--badge);
   box-shadow: 0 1.5px 4px #16356229;
   border-radius: 20px;
-  border: 1px solid #fffffff7;
+  border: 1px solid #ffffffb3;
 }
 .dark .member-badge {
   filter: invert(1) hue-rotate(180deg);

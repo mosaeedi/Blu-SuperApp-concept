@@ -35,20 +35,19 @@
   left: 1px;
 }
 .gift {
+  width: 46px;
   height: 46px;
   border-radius: 100px;
-  border: 1px solid #ffffffb3;
+  border: 1px solid #ffffff4d;
   overflow: hidden;
   background: #ffffff66;
 }
-.gift img,
-.gift canvas {
+.gift img {
   width: 50px;
   height: 50px;
   margin: -3px;
 }
 .avatar .portrait {
-  border: 1.5px solid white;
   position: relative;
 }
 .avatar .portrait img {
