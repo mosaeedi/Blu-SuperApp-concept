@@ -128,7 +128,7 @@ test('tab changes preserve the dock, AI button and continuous icon animation', a
   }
   await original.dispose()
 })
-test('tab changes keep the header and story rotation in place while only the content slides', async ({ page: p }) => {
+test('tab changes keep the header and story rotation in place during soft lift', async ({ page: p }) => {
   await login(p)
   const header = p.locator('.main-head')
   await header.locator('.story-covers.ready').waitFor()
@@ -152,7 +152,7 @@ test('tab changes keep the header and story rotation in place while only the con
     await click(p, tab)
     await expect(header.locator('h1')).toHaveText(title)
     await expect(p.locator('.page')).toHaveCSS('animation-name', 'none')
-    await expect(p.locator('.primary-page > .content')).toHaveCSS('animation-name', 'enter')
+    await expect(p.locator('.primary-page .tab-in')).toHaveCSS('animation-name', 'tab-lift')
     expect(
       await header.evaluate(
         (head, prev) =>
@@ -166,6 +166,56 @@ test('tab changes keep the header and story rotation in place while only the con
   }
   await original.dispose()
 })
+test('rapid tab changes settle on one screen and reduced motion skips transitions', async ({ page: p }) => {
+  await login(p)
+  await p.evaluate(async () => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.tabs button')
+    for (const index of [1, 3, 0, 3, 2]) {
+      buttons[index].click()
+      await new Promise(requestAnimationFrame)
+    }
+  })
+  await expect(p.locator('.tab-panels > div')).toHaveCount(1)
+  await expect(p.locator('.backdrop .lit')).toHaveAttribute('data-sky', 'invest')
+  await expect(p.locator('.invest .portfolio')).toBeVisible()
+  await expect(p.locator('.main-head h1')).toHaveText('سرمایه')
+  await p.emulateMedia({ reducedMotion: 'reduce' })
+  await click(p, 'کیف پول')
+  await expect(p.locator('.wallet .card')).toBeVisible()
+  await expect(p.locator('.tab-out, .tab-in, .tab-heading span')).toHaveCount(0)
+  await click(p, 'پروفایل')
+  await expect(p.locator('.profile')).toBeVisible()
+  await expect(p.locator('.screen-layer[data-motion]')).toHaveCount(0)
+})
+
+test('detail screens slide over an opaque page and restore the original scroll on Back', async ({ page: p }) => {
+  await login(p)
+  await p.addStyleTag({ content: '.screen-layer[data-motion] { animation-play-state: paused }' })
+  await p.locator('.primary-page').evaluate(el => el.scrollTop = 90)
+  await p.locator('.avatar').evaluate((el: HTMLButtonElement) => el.click())
+  for (const direction of ['push', 'pop']) {
+    const layers = p.locator('.screen-layer[data-motion="' + direction + '"]')
+    await expect(layers).toHaveCount(2)
+    await expect(p.locator('.screen-layer[inert]')).toHaveCount(1)
+    await expect(p.locator('.home .scroller')).toHaveJSProperty('scrollTop', 90)
+    const complete = await layers.evaluateAll((screens) => {
+      const animations = screens.flatMap((screen) => screen.getAnimations())
+      const covered = [0, 50, 130, 225, 315].every((time) => {
+        animations.forEach((animation) => (animation.currentTime = time))
+        const [left, right] = screens.map((screen) => screen.getBoundingClientRect()).sort((a,b) => a.x - b.x)
+        return left.left <= 0 && right.right >= innerWidth && left.right >= right.left &&
+          screens.every((screen) => getComputedStyle(screen).opacity === '1')
+      })
+      animations.forEach((animation) => animation.finish())
+      return covered
+    })
+    expect(complete).toBe(true)
+    await expect(p.locator('.screen-layer')).toHaveCount(1)
+    if (direction === 'push') await p.goBack()
+  }
+  await expect(p.locator('.home .scroller')).toHaveJSProperty('scrollTop', 90)
+})
+
 test('glass expands from the AI button and respects reduced motion', async ({ page: p }) => {
   await login(p)
   await p.locator('.home .scroller').evaluate((el) => (el.scrollTop = 90))
@@ -448,7 +498,7 @@ test('AI cards type together, overlap the action and settle without replaying on
   await login(p)
   for (const tab of ['کیف پول', 'سرمایه', 'روزمره']) {
     await click(p, tab)
-    const card = p.locator('.ai-banner')
+    const card = p.locator('[data-tab]:not([inert]) .ai-banner')
     await card.scrollIntoViewIfNeeded()
     await expect(card.locator('b .typing')).toBeVisible()
     await expect(card.locator('small .typing')).toBeVisible()
@@ -457,7 +507,7 @@ test('AI cards type together, overlap the action and settle without replaying on
     await expect(card).toHaveCSS('overflow', 'hidden')
     await expect(action).toHaveCSS('opacity', '0')
     await p.waitForFunction(() => {
-      const button = document.querySelector('.banner-action')
+      const button = document.querySelector('[data-tab]:not([inert]) .banner-action')
       return button && Number(getComputedStyle(button).opacity) > 0.1
     })
     await expect(action.locator('.typed')).toHaveCount(0)
@@ -479,7 +529,7 @@ test('reduced motion presents the complete AI card and opens the wallet question
   await p.emulateMedia({ reducedMotion: 'reduce' })
   await login(p)
   await click(p, 'کیف پول')
-  const card = p.locator('.ai-banner')
+  const card = p.locator('[data-tab]:not([inert]) .ai-banner')
   await expect(card).toHaveClass(/done/)
   await expect(card).toContainText('مرور هزینه‌ها با دستیار بلو')
   await card.click()

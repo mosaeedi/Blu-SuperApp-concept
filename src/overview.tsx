@@ -2,8 +2,19 @@ import { ClubEntry } from './stories'
 import { unreadAnnouncements } from './announcements'
 import { Banner } from './banner'
 import { useState } from 'react'
-import { data, fa, gain, money, number, share, sum, total, type Transaction } from './model'
-import { Art, AssistantIcon, MemberAvatar, Row, Title, useApp, useSwipe } from './ui'
+import { art, data, fa, gain, money, number, share, sum, total, type Icon, type Transaction } from './model'
+import {
+  Art,
+  AssistantIcon,
+  MemberAvatar,
+  Row,
+  Status,
+  Title,
+  tabs,
+  useApp,
+  useSwipe,
+  type Route,
+} from './ui'
 
 export const labels: Record<string, string> = {
   send: 'انتقال پول',
@@ -36,6 +47,20 @@ export const labels: Record<string, string> = {
   console: 'کنسول',
 }
 export const daily = ['utility', 'store', 'insurance', 'car', 'travel', 'grocery', 'health', 'moreShop']
+
+// Warm small, above-the-fold images without delaying the first screen or fetching the catalog.
+export function warmTabArt(services: string[]) {
+  const names = [
+    ...daily, ...services, 'phone', 'laptop', 'camera', 'console', 'b', 'topup', 'transfer', 'card',
+    'home', 'everydayOn', 'investOn', 'bMini', 'nearby', 'pie', 'goldPlot', 'cardGlow', 'logo',
+  ]
+  for (const url of new Set(names.map((name) => art[name as Icon]))) {
+    if (!url) continue
+    const image = new Image()
+    image.fetchPriority = 'low'
+    image.src = url
+  }
+}
 export function Grid({
   items,
   action,
@@ -91,11 +116,40 @@ export function Grid({
   )
 }
 
-export function Overview() {
-  const { go, route, a } = useApp()
-  const page = route.page
+type Tab = (typeof tabs)[number]
+const titles = { wallet: 'کیف پول', home: 'خانه', invest: 'سرمایه', everyday: 'هر روز با بلو' }
+const views = { home: Home, wallet: Wallet, invest: Invest, everyday: Everyday }
+
+export function Overview({
+  leaving,
+  onSettled,
+}: {
+  leaving?: { from: Route; offset: number }
+  onSettled: () => void
+}) {
+  const { go, route, a, bank } = useApp()
+  const page = route.page as Tab
+  const previous = leaving?.from.page as Tab | undefined
   return (
     <>
+      <div className="backdrop" aria-hidden="true">
+        {tabs.map((tab) => (
+          <div key={tab} data-sky={tab} className={page === tab ? 'lit' : previous === tab ? 'last' : ''}>
+            {tab === 'home' && (
+              <>
+                <Art name="glow2" className="wash left-wash" />
+                <Art name="glow3" className="wash right-wash" />
+              </>
+            )}
+            {tab === 'invest' && <Art name="investGlow" className="wash investing" />}
+            {tab === 'everyday' && <Art name="shopGlow" className="wash shopping" />}
+          </div>
+        ))}
+      </div>
+      <Status
+        light={page === 'home'}
+        variant={page === 'everyday' ? 'E' : page === 'wallet' && bank ? 'M' : ''}
+      />
       <header className="head main-head">
         <button
           aria-label="پروفایل"
@@ -106,30 +160,43 @@ export function Overview() {
           <MemberAvatar />
           {unreadAnnouncements(a).length > 0 && <Art name="inboxDot" className="inbox-dot" />}
         </button>
-        <h1>
-          {
-            { wallet: 'کیف پول', home: 'خانه', invest: 'سرمایه', everyday: 'هر روز با بلو' }[
-              page as 'home'
-            ]
-          }
-        </h1>
+        <div className="tab-heading">
+          {previous && (
+            <span key={previous} aria-hidden="true" className={previous === 'home' ? 'light' : ''}>
+              {titles[previous]}
+            </span>
+          )}
+          <h1 key={page}>{titles[page]}</h1>
+        </div>
         <ClubEntry />
       </header>
-      {page === 'home' ? (
-        <Home />
-      ) : page === 'wallet' ? (
-        <Wallet />
-      ) : page === 'invest' ? (
-        <Invest />
-      ) : (
-        <Everyday />
-      )}
+      <div className="tab-panels">
+        {(previous ? [previous, page] : [page]).map((tab) => {
+          const Content = views[tab]
+          const exiting = tab !== page
+          return (
+            <div
+              key={tab}
+              data-tab={tab}
+              inert={exiting}
+              aria-hidden={exiting || undefined}
+              className={exiting ? 'tab-out' : previous ? 'tab-in' : ''}
+              style={exiting ? { top: leaving?.offset } : undefined}
+              onAnimationEnd={(event) => {
+                if (event.animationName === 'tab-lift') onSettled()
+              }}
+            >
+              <Content />
+            </div>
+          )
+        })}
+      </div>
     </>
   )
 }
 function Home() {
   const { a, open, go, ask } = useApp()
-  const [second, switchSlide] = useState(false)
+  const [second, switchSlide] = useState<boolean>()
   const swipe = useSwipe(() => switchSlide(!second))
   const cash = sum(
     a.transactions.filter((t) => t.account === 0 && t.category === 'rewards').map((t) => t.amount),
@@ -138,7 +205,7 @@ function Home() {
   return (
     <div className="content">
       <div className="hero" {...swipe}>
-        <div className="story" key={String(second)}>
+        <div className={second === undefined ? 'story' : 'story changed'} key={String(second)}>
           <button className="ask-badge" onClick={() => ask()}>
             <AssistantIcon size={20} />
             {second ? 'دستیار بلو' : 'دستیار سرمایه'}
@@ -286,7 +353,11 @@ export function TxRow({ tx }: { tx: Transaction }) {
 }
 function Wallet() {
   const { a, bank, setBank, save, open, go } = useApp()
-  const toggle = () => setBank(1 - bank)
+  const [changed, setChanged] = useState(false)
+  const toggle = () => {
+    setChanged(true)
+    setBank(1 - bank)
+  }
   const swipe = useSwipe(toggle)
   const info = data.accounts[bank]
   return (
@@ -294,7 +365,7 @@ function Wallet() {
       <div className="carousel" {...swipe}>
         <button className="edge right" aria-label="کارت بعدی" onClick={toggle} />
         <button className="edge left" aria-label="کارت قبلی" onClick={toggle} />
-        <div className="card" key={bank}>
+        <div className={changed ? 'card changed' : 'card'} key={bank}>
           {!bank && <Art name="cardGlow" className="card-glow" />}
           <div className="between">
             <b>
@@ -380,7 +451,8 @@ function Wallet() {
 function Invest() {
   const { a, open, ask } = useApp()
   const [hide, setHide] = useState(false),
-    [range, setRange] = useState(0)
+    [period, setRange] = useState<number>()
+  const range = period ?? 0
   const swipe = useSwipe((d) => setRange((range + d + 3) % 3))
   const fund = (i: number) => open('fund', String(i))
   const pending = a.transactions.filter((t) => t.status === 'در انتظار انجام معامله')
@@ -455,7 +527,7 @@ function Invest() {
           key={range}
           aria-label="تغییر بازه نمودار"
           onClick={() => setRange((range + 1) % 3)}
-          className="plot"
+          className={period === undefined ? 'plot' : 'plot changed'}
         >
           {!range ? <Art name="goldPlot" /> : <HistoryPlot index={range} />}
         </button>

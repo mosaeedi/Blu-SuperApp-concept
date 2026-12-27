@@ -2,18 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/vazirmatn'
 import { lookup, storageKey, record, id, type Account } from './model'
-import {
-  Art,
-  AssistantIcon,
-  Status,
-  Ctx,
-  tabs,
-  Dock,
-  type AppState,
-  type Sheet,
-  type Route,
-} from './ui'
-import { Overview } from './overview'
+import { Art, AssistantIcon, Status, Ctx, tabs, Dock, type AppState, type Sheet, type Route } from './ui'
+import { Overview, warmTabArt } from './overview'
 import { Activity, Order, Details } from './payments'
 import { Profile, Club, Plans, Tier, Checkout, MembershipSheet } from './membership'
 import { Chat, Recent } from './chat'
@@ -30,6 +20,9 @@ import './announcements.css'
 import { Login } from './login'
 
 const rootRoute: Route = { page: 'home' }
+const isTab = (route: Route) => tabs.some((tab) => tab === route.page)
+type Handoff = { from: Route; kind: 'tabs' | 'push' | 'pop'; offset: number }
+
 const screens = {
   activity: Activity,
   order: Order,
@@ -58,6 +51,7 @@ function App() {
   const [sheet, setSheet] = useState<Sheet>()
   const [toast, setToast] = useState('')
   const [route, setRoute] = useState(rootRoute)
+  const [handoff, setHandoff] = useState<Handoff>()
   const [glass, setGlass] = useState<{ direction: 'open' | 'close'; other: Route }>()
   const glassPage = useRef<HTMLElement>(null)
   const closing = glass?.direction === 'close'
@@ -68,6 +62,9 @@ function App() {
   const scroll = useRef(0)
   const navigation = useRef<'forward' | 'back' | 'glass-return'>('forward')
   const latest = useRef(a)
+  useEffect(() => {
+    if (phone) warmTabArt(latest.current.services)
+  }, [phone])
   function notify(s: string) {
     setToast(s)
     clearTimeout(timer.current)
@@ -93,6 +90,8 @@ function App() {
   }
   function logout() {
     sessionStorage.removeItem('blu-session')
+    setHandoff(undefined)
+    setGlass(undefined)
     setPhone('')
     stack.current = []
     close()
@@ -103,6 +102,19 @@ function App() {
   }
   function close() {
     setSheet(undefined)
+  }
+  // Keep the outgoing view visible but inert until the transition finishes.
+  // Never queue animations behind rapid taps or compete with the chat lens.
+  function navigate(to: Route, top: number, direction: 'push' | 'pop', lens: boolean) {
+    const animate = !lens && !glass && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    const kind = isTab(route) && isTab(to) ? 'tabs' : direction
+    setHandoff(
+      animate && route.page !== to.page
+        ? { from: route, kind, offset: top - (panel.current?.scrollTop || 0) }
+        : undefined,
+    )
+    scroll.current = top
+    setRoute(to)
   }
   const go: AppState['go'] = (page, param, replace = false) => {
     close()
@@ -125,17 +137,14 @@ function App() {
       history.pushState({ blu: stack.current.length }, '')
     }
     // Keep the tab mounted at its current scroll position until the glass fills the screen.
-    setGlass(
+    const expand =
       page === 'chat' &&
-        !param?.includes('|') &&
-        main &&
-        !matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? { direction: 'open', other: route }
-        : undefined,
-    )
+      !param?.includes('|') &&
+      main &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    setGlass(expand ? { direction: 'open', other: route } : undefined)
     navigation.current = 'forward'
-    scroll.current = 0
-    setRoute({ page, param })
+    navigate({ page, param }, 0, 'push', expand)
   }
   function pop() {
     close()
@@ -145,8 +154,7 @@ function App() {
     const collapse = toTab && !glass && !matchMedia('(prefers-reduced-motion: reduce)').matches
     setGlass(collapse ? { direction: 'close', other: route } : undefined)
     navigation.current = toTab ? 'glass-return' : 'back'
-    scroll.current = prev?.scroll || 0
-    setRoute(prev?.route || rootRoute)
+    navigate(prev?.route || rootRoute, prev?.scroll || 0, 'pop', !!toTab)
   }
   function back() {
     if (sheet) close()
@@ -234,7 +242,8 @@ function App() {
     commit(next)
     open('success', next.transactions[0].id)
   }
-  const main = tabs.some((t) => t === route.page)
+  const main = isTab(route)
+  const changingPage = handoff && handoff.kind !== 'tabs'
   const context = {
     phone,
     a,
@@ -252,26 +261,26 @@ function App() {
     pay,
   }
   function layer(current: Route, secondary = false) {
-    const tab = tabs.some((t) => t === current.page)
+    const tab = isTab(current)
     const transition = glass && current.page === 'chat'
     const restoring = tab && navigation.current === 'glass-return'
-    const Screen = tab ? Overview : screens[current.page as keyof typeof screens]
-    const fromTab =
-      current.page === 'chat' &&
-      !current.param?.includes('|') &&
-      navigation.current === 'forward' &&
-      tabs.some((t) => t === stack.current.at(-1)?.route.page)
+    const Screen = screens[current.page as keyof typeof screens]
+    const switching = handoff?.kind === 'tabs' ? handoff : undefined
     const chat = ['chat', 'support'].includes(current.page)
     // The four tabs share one header, scroller and dock. Only their content remounts.
     const pageKey = current.page + current.param
     return (
-      <Ctx.Provider
-        key={tab ? 'tabs' : pageKey}
-        value={secondary ? { ...context, route: current } : context}
-      >
+      <Ctx.Provider key={tab ? 'tabs' : pageKey} value={secondary ? { ...context, route: current } : context}>
         <div
-          className={(tab && glass ? 'tab-underlay ' : '') + (restoring ? 'glass-return' : '')}
+          className={
+            'screen-layer' + (tab && glass ? ' tab-underlay' : '') + (restoring ? ' glass-return' : '')
+          }
+          data-motion={changingPage ? handoff.kind : undefined}
           inert={secondary || closing}
+          aria-hidden={secondary || undefined}
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget && !secondary) setHandoff(undefined)
+          }}
         >
           <main
             ref={transition ? glassPage : undefined}
@@ -284,7 +293,6 @@ function App() {
               (tab ? ' tab-page' : '') +
               (bank === 1 && current.page === 'wallet' ? ' red' : '') +
               (navigation.current === 'back' ? ' returning' : '') +
-              (fromTab ? ' from-tab' : '') +
               (transition ? (closing ? ' chat-glass chat-closing' : ' chat-glass chat-opening') : '')
             }
           >
@@ -293,27 +301,7 @@ function App() {
               ref={secondary ? undefined : panel}
               className={'scroller ' + (chat ? 'conversation' : '') + (tab ? ' primary-page' : '')}
             >
-              {tab && (
-                <>
-                  <div className="backdrop">
-                    {current.page === 'home' && (
-                      <>
-                        <Art name="glow2" className="wash left-wash" />
-                        <Art name="glow3" className="wash right-wash" />
-                      </>
-                    )}
-                    {current.page === 'invest' && <Art name="investGlow" className="wash investing" />}
-                    {current.page === 'everyday' && <Art name="shopGlow" className="wash shopping" />}
-                  </div>
-                  <Status
-                    light={current.page === 'home'}
-                    variant={
-                      current.page === 'everyday' ? 'E' : current.page === 'wallet' && bank ? 'M' : ''
-                    }
-                  />
-                </>
-              )}
-              <Screen />
+              {tab ? <Overview leaving={switching} onSettled={() => setHandoff(undefined)} /> : <Screen />}
             </section>
             {transition && (
               <span className="flying-icon">
@@ -340,6 +328,7 @@ function App() {
           <Login login={login} />
         ) : (
           <>
+            {changingPage && layer(handoff.from, true)}
             {glass?.direction === 'open' && layer(glass.other, true)}
             {layer(route)}
             {main && !sheet && !glass && <AnnouncementPopup />}

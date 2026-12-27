@@ -13,7 +13,23 @@
   height: 548px;
   z-index: -1;
 }
-.home .backdrop {
+/* Keep the outgoing gradient opaque underneath the new one. */
+.backdrop > div {
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity 0s 420ms;
+}
+.backdrop > .lit {
+  opacity: 1;
+  z-index: 2;
+  transition: opacity 420ms ease-in-out;
+}
+.backdrop > .last {
+  z-index: 1;
+}
+.backdrop > [data-sky='home'] {
   background:
     url(/art/glow1.svg) no-repeat -88px -70px,
     linear-gradient(#1b57ae, #2d76d7 214px, #90bff4 349px, white 521px);
@@ -23,6 +39,72 @@
 }
 .home .main-head {
   color: white;
+}
+.tab-heading {
+  display: grid;
+  place-items: center;
+}
+.tab-heading > * {
+  grid-area: 1 / 1;
+}
+.tab-heading > span {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 28px;
+  animation: title-out 175ms ease-in both;
+}
+.tab-heading > .light {
+  color: white;
+}
+.tab-heading > span + h1 {
+  animation: title-in 230ms 130ms ease-out backwards;
+}
+.tab-panels {
+  position: relative;
+  margin-inline: -18px;
+  padding-inline: 18px;
+  overflow: clip;
+}
+.tab-out {
+  position: absolute;
+  inset-inline: 18px;
+  animation: tab-away 225ms ease-in-out both;
+}
+.tab-in {
+  animation: tab-lift 420ms ease-in-out backwards;
+}
+@keyframes tab-away {
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+@keyframes tab-lift {
+  from {
+    transform: translateY(14px);
+    animation-timing-function: cubic-bezier(0.2, 0.72, 0.26, 1);
+  }
+  0%, 16% {
+    opacity: 0;
+  }
+  72% {
+    opacity: 1;
+  }
+}
+@keyframes title-out {
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+    filter: blur(1.3px);
+  }
+}
+@keyframes title-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(1.3px);
+  }
 }
 .gift,
 .avatar {
@@ -77,6 +159,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
+}
+.story.changed {
   animation: enter 0.42s;
 }
 .ask-badge {
@@ -99,8 +183,8 @@
   display: grid;
   place-items: center;
 }
-.hero-chart img,
-.plot > * {
+.changed .hero-chart img,
+.plot.changed > * {
   animation: reveal 0.8s cubic-bezier(0.27, 0.75, 0.4, 1);
 }
 .cheque {
@@ -376,13 +460,13 @@
 .discovery .row {
   min-height: 74px;
 }
-.wallet .backdrop {
+.backdrop > [data-sky='wallet'] {
   background: linear-gradient(#a8c3e9, #fff 110px);
 }
-.wallet.red .backdrop {
+.red .backdrop > [data-sky='wallet'] {
   background: linear-gradient(#ffc4c5, #fff 115px);
 }
-.wallet .content {
+[data-tab='wallet'] .content {
   gap: 24px;
 }
 .wallet .main-head {
@@ -424,6 +508,8 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 17px 19px 21px;
+}
+.card.changed {
   animation: enter 0.4s;
 }
 .card-glow {
@@ -484,7 +570,7 @@
 .carousel .dots {
   bottom: -15px;
 }
-.wallet .grid {
+[data-tab='wallet'] .grid {
   row-gap: 24px;
 }
 .tx-list .row {
@@ -529,8 +615,8 @@
 .tx-list .row > img {
   background: #f1f5fe;
 }
-.invest .content,
-.everyday .content {
+[data-tab='invest'] .content,
+[data-tab='everyday'] .content {
   gap: 20px;
 }
 .portfolio {
@@ -649,10 +735,10 @@
   border-radius: 50%;
   padding: 8px;
 }
-.invest .promo {
+[data-tab='invest'] .promo {
   background: linear-gradient(110deg, #d9eaff, #f6faff);
 }
-.invest .promo strong {
+[data-tab='invest'] .promo strong {
   background: #2b66e8;
 }
 
@@ -680,27 +766,27 @@
   padding: 0 14px;
   font-size: 11px;
 }
-.everyday .grid {
+[data-tab='everyday'] .grid {
   row-gap: 14px;
 }
-.everyday .content > .row {
+[data-tab='everyday'] .content > .row {
   height: 62px;
   border: 1px solid #dce8f8;
   border-radius: 18px;
   padding: 0 12px;
 }
-.everyday .content > .row > img:first-child {
+[data-tab='everyday'] .content > .row > img:first-child {
   width: 38px;
   height: 38px;
 }
-.everyday .promo {
+[data-tab='everyday'] .promo {
   background: linear-gradient(73deg, #def2ee 12%, #eff9f7 74%, white);
   height: 116px;
 }
-.everyday .promo small {
+[data-tab='everyday'] .promo small {
   font-size: 10.5px;
 }
-.everyday .promo strong {
+[data-tab='everyday'] .promo strong {
   background: #135d57;
 }
 .products button {

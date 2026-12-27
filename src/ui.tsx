@@ -222,12 +222,13 @@ export function useSwipe(change: (dir: number) => void) {
 }
 export function Dock() {
   const { route, go, bank, ask } = useApp()
+  const activeTab = tabs.findIndex((tab) => tab === route.page)
   return (
     <nav className="dock">
       <Art name="dockShade" className="dock-shade" />
-      <div className="tabs">
+      <div className="tabs" style={{ '--active-tab': activeTab } as React.CSSProperties}>
         {tabs.map((tab, i) => {
-          const active = tab === route.page
+          const active = i === activeTab
           return (
             <button key={tab} aria-current={active ? 'page' : undefined} onClick={() => go(tab)}>
               {active && tab === 'wallet' ? (

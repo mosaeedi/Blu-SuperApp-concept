@@ -354,10 +354,6 @@
 }
 
 /* Keep the actual tab beneath the lens until the reveal is complete. */
-.tab-underlay {
-  position: absolute;
-  inset: 0;
-}
 .tab-underlay::after {
   content: '';
   position: absolute;
@@ -369,9 +365,6 @@
 .tab-underlay .ai-tab .assistant-icon,
 .chat-glass .orb .assistant-icon {
   visibility: hidden;
-}
-.page.chat.from-tab {
-  animation: none;
 }
 .page.chat.chat-glass {
   z-index: 4;
@@ -448,10 +441,6 @@
 }
 /* Reverse the lens and icon on a shorter timeline. The tab stays still
    underneath, including its dock, until the icon has landed. */
-.glass-return .primary-page > .content,
-.glass-return .dock {
-  animation: none;
-}
 .glass-return.tab-underlay::after {
   animation: fade 390ms 190ms ease-in-out reverse both;
 }
