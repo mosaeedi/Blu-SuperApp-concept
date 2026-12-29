@@ -47,13 +47,15 @@ export function Trainer({ panel }: { panel: RefObject<HTMLElement | null> }) {
   return visible ? (
     <aside className="buy-tip">
       <button onClick={() => go('chat', 'shopping-' + threadId())}>
-        <AssistantIcon size={18} />
+        <AssistantIcon size={21} />
         <span>
           قیمت‌ها رو برات مقایسه کنم؟<small>فقط اسم کالا رو بگو</small>
         </span>
       </button>
       <button aria-label="بستن راهنما" onClick={() => show(false)}>
-        ×
+        <svg width="21" height="21" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
       </button>
     </aside>
   ) : null

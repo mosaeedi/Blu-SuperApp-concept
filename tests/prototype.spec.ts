@@ -675,7 +675,11 @@ for (const tier of ['plus', 'pro'] as const) {
       await expect(button(p, tab)).toHaveAttribute('aria-current', 'page')
       await expect(p.locator('.avatar .member-badge')).toHaveText(tier.toUpperCase())
       await expect(p.locator('.avatar .inbox-dot')).toBeVisible()
-      await expect(p.locator('.avatar .member-ring')).toHaveJSProperty('naturalWidth', 42)
+      const ring = p.locator('.avatar .member-ring')
+      await expect(ring).toHaveJSProperty('naturalWidth', 42)
+      // CSS zoom on narrow phones rounds resolved dimensions to fractional pixels.
+      await expect(ring).toHaveJSProperty('offsetWidth', 32)
+      await expect(ring).toHaveJSProperty('offsetHeight', 32)
       await expect(p.locator('.avatar .portrait')).toHaveCSS('border-top-width', '0px')
     }
     await visible(p, tier === 'plus' ? '۷۱۸٬۹۶۰٬۰۰۰ ریال' : '۷۱۷٬۴۶۰٬۰۰۰ ریال')
@@ -703,8 +707,17 @@ test('gift and story have independent targets on every tab', async ({ page: p })
     await click(p, tab)
     const entry = p.locator('.main-head .club-entry')
     await expect(entry.locator('button')).toHaveCount(2)
-    await expect(entry.locator('.story-entry')).toHaveCSS('width', '46px')
-    await expect(entry.locator('.gift')).toHaveCSS('width', '46px')
+    for (const [target, art] of [
+      ['.gift', 'img'],
+      ['.story-entry', '.story-covers'],
+      ['.avatar', '.member-avatar'],
+    ]) {
+      const control = p.locator('.main-head ' + target)
+      for (const dimension of ['width', 'height']) {
+        await expect(control).toHaveCSS(dimension, '44px')
+        await expect(control.locator(art)).toHaveCSS(dimension, '32px')
+      }
+    }
     await expect(entry).toHaveCSS('gap', '4px')
     await click(p, 'بلوکلاب')
     await expect(p.locator('.points-card')).toBeVisible()

@@ -561,45 +561,47 @@
   left: 12px;
   width: 212px;
   height: 56px;
-  background: white url(/shop/edge.svg) center 22px no-repeat;
-  border-radius: 17px;
-  border: 1px solid #eaf1fc;
-  box-shadow: 0 3px 13px #13355b24;
+  filter: drop-shadow(0 1px 2px #19345216) drop-shadow(0 5px 12px #1934521a);
   animation: tip-in 0.26s ease-out;
 }
-.buy-tip:after {
+/* One surface, including the soft point centered over the 60px assistant button. */
+.buy-tip::before {
   content: '';
   position: absolute;
-  bottom: -6px;
-  left: 22px;
-  width: 13px;
-  height: 13px;
-  rotate: 45deg;
-  border-radius: 3px;
-  background: #d7f3ff;
+  inset: 0 0 -7px;
+  pointer-events: none;
   z-index: -1;
+  background:
+    radial-gradient(ellipse 75% 64% at 8% 106%, #bfeeff, transparent),
+    radial-gradient(ellipse 65% 58% at 76% 108%, #e0deff, transparent),
+    white;
+  clip-path: path('M17 0 H195 Q212 0 212 17 V39 Q212 56 195 56 H41 C35 56 34 63 30 63 S25 56 19 56 H17 Q0 56 0 39 V17 Q0 0 17 0 Z');
 }
 .buy-tip button:first-child {
   flex: 1;
-  gap: 6px;
-  align-items: flex-start;
+  gap: 5px;
   font-size: 11px;
-  line-height: 20px;
+  line-height: 19px;
   font-weight: 700;
-  padding: 8px 9px 8px 0;
-  background: url(/shop/glow.svg) right 24px no-repeat;
+  padding: 9px 8px 9px 0;
   border-radius: 17px;
 }
 .buy-tip button:last-child {
   justify-content: center;
-  height: 40px;
+  height: 44px;
   width: 36px;
-  font-size: 18px;
-  color: #516887;
+  color: #536e89;
+}
+.buy-tip button:last-child svg {
+  background: #eaf1f9b3;
+  border-radius: 50%;
+  padding: 5px;
 }
 .buy-tip small {
-  color: #315fbf;
+  color: #476291;
   font-size: 11px;
+  font-weight: 500;
+  line-height: 19px;
 }
 @keyframes tip-in {
   from {
