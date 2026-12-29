@@ -1,3 +1,4 @@
+import { Shopping, Trainer } from './everyday'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/vazirmatn'
@@ -12,6 +13,7 @@ import './overview.css'
 import './banner.css'
 import './details.css'
 import './chat.css'
+import './everyday.css'
 import { ClubViewer } from './stories'
 import './stories.css'
 
@@ -24,6 +26,7 @@ const isTab = (route: Route) => tabs.some((tab) => tab === route.page)
 type Handoff = { from: Route; kind: 'tabs' | 'push' | 'pop'; offset: number }
 
 const screens = {
+  shop: Shopping,
   activity: Activity,
   order: Order,
   profile: Profile,
@@ -309,7 +312,8 @@ function App() {
               </span>
             )}
           </main>
-          {tab && <Dock />}
+          {(tab || (current.page === 'shop' && !current.param?.startsWith('map:'))) && <Dock />}
+          {current.page === 'everyday' && !secondary && !glass && !sheet && <Trainer panel={panel} />}
         </div>
       </Ctx.Provider>
     )

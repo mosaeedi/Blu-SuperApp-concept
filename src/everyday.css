@@ -1,0 +1,922 @@
+.everyday .main-head {
+  margin-bottom: -7px;
+}
+.market,
+.vanak {
+  font-size: 12px;
+  --rose: #ad3068;
+  --green: #066c60;
+}
+.market > * {
+  flex: none;
+}
+.shop .scroller {
+  padding-bottom: 112px;
+}
+.shop .market > .head {
+  margin-bottom: -10px;
+  height: 46px;
+}
+.shop .head h1 {
+  font-size: 16px;
+}
+.market section > h2,
+.market .section-title {
+  margin-bottom: 12px;
+}
+.market .link {
+  font-size: 11px;
+}
+.market button:focus-visible {
+  outline: 2px solid var(--blue);
+}
+.shop-tabs,
+.shop-tabs button,
+.market-search,
+.market-search button,
+.market-chips,
+.market-chips button,
+.shop-cats,
+.shop-cats button,
+.market-dots,
+.eyewear > div,
+.eyewear strong,
+.insta-link strong,
+.vendor-rows button,
+.market-results button,
+.seller,
+.pay-guide,
+.buy-tip,
+.buy-tip button {
+  display: flex;
+  align-items: center;
+}
+.shop-tabs {
+  height: 44px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.shop-tabs button {
+  flex: 1;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+  gap: 6px;
+  color: #526b85;
+  font-size: 12px;
+}
+.shop-tabs button[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 750;
+}
+.shop-tabs button:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  width: 78px;
+  background: #446894;
+  height: 2.5px;
+  border-radius: 4px;
+  scale: 0;
+  transition: scale 0.18s;
+}
+.shop-tabs button[aria-pressed='true']:after {
+  scale: 1;
+}
+.market-search {
+  height: 42px;
+  border-radius: 22px;
+  background: #f3f6fa;
+  padding: 0 15px;
+  gap: 10px;
+  color: #637c99;
+}
+.market-search input {
+  font-size: 12px;
+}
+.market-search input::placeholder {
+  color: #627c99;
+}
+.market-search button {
+  height: 40px;
+  padding-inline-start: 13px;
+  position: relative;
+}
+.market-search button:before {
+  content: '';
+  position: absolute;
+  right: 0;
+  height: 18px;
+  border-right: 1px solid #d5e0ed;
+}
+.market-search:focus-within {
+  box-shadow: 0 0 0 1px #8cade8;
+}
+.shop-banner,
+.insta-link,
+.mart-cover,
+.shelf button,
+.eyewear button,
+.near-cards button,
+.deals button,
+.digi-compare {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.shop-banner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 139px;
+  overflow: hidden;
+  border-radius: 22px;
+  align-items: flex-start;
+  padding: 18px;
+  gap: 5px;
+  font-size: 11px;
+  color: #422032;
+}
+.shop-banner > img:not(.digi-logo),
+.vanak > img,
+.look > img,
+.malls button > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.shop-banner > b {
+  font-size: 20px;
+  line-height: 1.2;
+  color: #ee113f;
+  font-weight: 900;
+}
+.shop-banner strong {
+  font-size: 15px;
+  font-weight: 850;
+}
+.shop-banner span,
+.vanak button,
+.vanak > span,
+.pay-guide b,
+.digi-head button,
+.look .between > *,
+.hotspot,
+.shop-note button {
+  border-radius: 24px;
+  padding: 6px 16px;
+  font-weight: 700;
+  background: white;
+}
+.shop-banner span {
+  background: #d51142;
+  color: white;
+  font-size: 11px;
+}
+.market-dots {
+  height: 16px;
+  justify-content: center;
+  direction: ltr;
+}
+.market-dots button {
+  padding: 10px 3px 0;
+}
+.market-dots button:after {
+  display: block;
+  content: '';
+  height: 6px;
+  width: 6px;
+  border-radius: 4px;
+  background: #bbcef5;
+}
+.market-dots button[aria-pressed='true']:after {
+  width: 18px;
+  background: var(--blue);
+}
+.market .grid {
+  row-gap: 14px;
+}
+.insta-link {
+  height: 88px;
+  border-radius: 20px;
+  position: relative;
+  background: linear-gradient(100deg, #ffe6d5, #fff1f1, #faf1fa);
+  gap: 4px;
+  padding: 0 16px;
+}
+.insta-link strong {
+  gap: 7px;
+  font-size: 15px;
+}
+.insta-link strong img {
+  filter: hue-rotate(110deg) saturate(2);
+}
+.insta-link small {
+  font-size: 12px;
+  color: var(--rose);
+  font-weight: 500;
+}
+.insta-link > img {
+  width: 60px;
+  height: 66px;
+  object-fit: cover;
+  position: absolute;
+  left: 14px;
+  border: 2px solid white;
+  box-shadow: 0 3px 6px #70394f29;
+  border-radius: 12px;
+  rotate: -10deg;
+}
+.insta-link > img:nth-last-child(2) {
+  left: 72px;
+  rotate: 9deg;
+}
+.insta-link > img:last-child {
+  left: 43px;
+  rotate: -2deg;
+}
+.shelf {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  scroll-snap-type: x proximity;
+}
+.shelf:has(.mart-cover) {
+  margin-inline-end: -18px;
+  padding-inline-end: 18px;
+}
+.shelf button,
+.deals button {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  flex: 0 0 calc((100% - 16px) / 3);
+  min-width: 0;
+  height: 178px;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  font-size: 10px;
+  scroll-snap-align: start;
+}
+.shelf img {
+  width: 94%;
+  height: 78px;
+}
+.shelf button:has(img) small {
+  order: 1;
+  font-size: 9px;
+}
+.shelf button:not(.mart-cover) > :not(img, small) {
+  order: 2;
+}
+.shelf:has(.mart-cover) button {
+  height: 189px;
+}
+.shelf:has(.mart-cover) img {
+  height: 98px;
+}
+.shelf .mart-cover {
+  background: #ffed75 url(/shop/bag.webp) center/cover;
+  border: none;
+  justify-content: flex-start;
+  padding: 12px 0;
+  font-weight: 700;
+}
+.mart-cover b {
+  color: #0044b4;
+  font-size: 17px;
+  font-weight: 900;
+}
+.market em {
+  font-size: 9px;
+  color: #a52a4c;
+  background: #ffeff3;
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-weight: 600;
+  font-style: normal;
+}
+.shelf:not(:has(.mart-cover)) em {
+  background: #eff5ff;
+  color: #2459ba;
+}
+.eyewear,
+.digi-compare {
+  border-radius: 22px;
+  background: linear-gradient(120deg, #e6f5ff, #f9effa);
+  padding: 14px;
+}
+.eyewear > div {
+  gap: 6px;
+}
+.eyewear strong,
+.digi-compare strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.eyewear > div + div {
+  margin-top: 11px;
+}
+.eyewear button,
+.market-chips button {
+  border-radius: 13px;
+  align-items: center;
+  background: white;
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  font-size: 10px;
+  gap: 1px;
+}
+.eyewear .between button {
+  height: 22px;
+  flex: none;
+  padding: 0 9px;
+  color: var(--blue);
+}
+.eyewear button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+.eyewear button img {
+  max-width: 85%;
+  max-height: 24px;
+}
+.eyewear > div:last-child button {
+  height: 118px;
+  font-size: 9px;
+}
+.eyewear > div:last-child button img {
+  width: 90%;
+  height: 55px;
+  max-height: none;
+  object-fit: cover;
+}
+.eyewear small {
+  font-size: 9px;
+}
+.travel-offer,
+.slide-1 {
+  height: 119px;
+  color: #493714;
+}
+.slide-1 {
+  height: 139px;
+}
+.travel-offer span,
+.slide-1 span {
+  background: #493714;
+}
+.market-chips {
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.market-chips button {
+  justify-content: center;
+  color: #536d89;
+  background: #f2f6fa;
+  height: 30px;
+  border-radius: 16px;
+  font-weight: 600;
+}
+.market-chips button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.vendor-rows button,
+.market-results button,
+.seller,
+.pay-guide {
+  width: 100%;
+  gap: 11px;
+  min-height: 66px;
+  font-weight: 700;
+}
+.vendor-rows button + button,
+.market-results button + button {
+  border-top: 1px solid #eff3f9;
+}
+.vendor-rows button > img:first-child,
+.market-results img,
+.seller img {
+  border-radius: 13px;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+}
+.vendor-rows button img[src*='digi.'],
+.vendor-rows button img[src*='trip.'] {
+  object-position: 18% center;
+}
+.vendor-rows span,
+.market-results span,
+.seller b,
+.pay-guide span {
+  flex: 1;
+}
+.vendor-rows em {
+  color: var(--green);
+  background: #e8f8f2;
+  text-align: center;
+}
+.market-results b {
+  font-size: 11px;
+}
+.market .row {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  height: 62px;
+  padding: 0 12px;
+}
+.market .row > .tile {
+  width: 38px;
+  height: 38px;
+}
+.digi-head button {
+  background: #edf4ff;
+  font-size: 11px;
+  color: var(--blue);
+}
+.slide-2,
+.digi-sale,
+.coffee-home,
+.cafe-ad {
+  color: white;
+}
+.slide-2 span,
+.digi-sale span {
+  background: white;
+  color: #d51142;
+}
+.shop-cats,
+.deals,
+.near-cards {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.shop-cats button {
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.shop-cats img {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+.digi-sale {
+  height: 158px;
+}
+.digi-sale strong,
+.cafe-ad strong {
+  font-size: 18px;
+}
+.deals button,
+.near-cards button {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 19px;
+}
+.deals button {
+  height: 225px;
+  align-items: flex-start;
+  padding: 10px;
+  font-size: 11px;
+}
+.deals img {
+  height: 112px;
+  width: 100%;
+}
+.deals del {
+  color: var(--muted);
+}
+.deals em,
+.near-cards em {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #d71a4d;
+  color: white;
+}
+.deals small,
+.near-cards small {
+  color: var(--green);
+  font-size: 10px;
+}
+.digi-compare {
+  gap: 12px;
+  font-size: 11px;
+}
+.digi-compare > span {
+  display: flex;
+  gap: 8px;
+}
+.digi-compare img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.digi-compare > span > span {
+  flex: 1;
+  background: white;
+  text-align: center;
+  border-radius: 14px;
+  padding: 10px 2px;
+}
+.digi-compare b {
+  display: block;
+}
+.coffee-home {
+  margin-bottom: 12px;
+}
+.shop-note {
+  background: #f3f7fd;
+  border-radius: 20px;
+  padding: 18px;
+  line-height: 2;
+  color: #466180;
+}
+.shop-note button {
+  display: block;
+  margin-top: 12px;
+  width: 100%;
+  color: var(--blue);
+  text-align: center;
+}
+
+.buy-tip {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(max(19px, env(safe-area-inset-bottom)) + 77px);
+  left: 12px;
+  width: 212px;
+  height: 56px;
+  background: white url(/shop/edge.svg) center 22px no-repeat;
+  border-radius: 17px;
+  border: 1px solid #eaf1fc;
+  box-shadow: 0 3px 13px #13355b24;
+  animation: tip-in 0.26s ease-out;
+}
+.buy-tip:after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 22px;
+  width: 13px;
+  height: 13px;
+  rotate: 45deg;
+  border-radius: 3px;
+  background: #d7f3ff;
+  z-index: -1;
+}
+.buy-tip button:first-child {
+  flex: 1;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 11px;
+  line-height: 20px;
+  font-weight: 700;
+  padding: 8px 9px 8px 0;
+  background: url(/shop/glow.svg) right 24px no-repeat;
+  border-radius: 17px;
+}
+.buy-tip button:last-child {
+  justify-content: center;
+  height: 40px;
+  width: 36px;
+  font-size: 18px;
+  color: #516887;
+}
+.buy-tip small {
+  color: #315fbf;
+  font-size: 11px;
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.vanak {
+  height: 184px;
+  position: relative;
+  isolation: isolate;
+  border-radius: 20px;
+  overflow: hidden;
+  font-size: 10px;
+}
+.vanak > img {
+  object-fit: cover;
+}
+.vanak i {
+  position: absolute;
+  top: 53%;
+  left: 46%;
+  background: #2863da;
+  border: 2px solid white;
+  box-shadow: 0 0 0 6px #2682db25;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+}
+.vanak button {
+  box-shadow: 0 3px 10px #25375617;
+}
+.vanak .map-pin {
+  display: flex;
+  position: absolute;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 9px;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  transition: background 0.22s;
+}
+.map-pin img {
+  height: 22px;
+  width: 30px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.vanak .map-pin[aria-pressed='true'],
+.vanak section button:first-child {
+  background: var(--green);
+  color: white;
+}
+.expand-map {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: var(--green);
+}
+.full-map {
+  position: absolute;
+  inset: 38px 0 0;
+  height: auto;
+  border-radius: 0;
+  font-size: 12px;
+}
+.full-map header {
+  width: auto;
+  margin: 10px 15px;
+  background: white;
+  padding: 6px;
+  border-radius: 36px;
+}
+.full-map header button,
+.vanak section button {
+  background: #e5f6ef;
+  color: var(--green);
+}
+.full-map > span {
+  display: table;
+  margin: auto;
+  font-size: 10px;
+}
+.full-map section {
+  position: absolute;
+  bottom: 18px;
+  left: 12px;
+  right: 12px;
+  background: white;
+  padding: 16px;
+  border-radius: 24px;
+}
+.full-map section img {
+  float: right;
+  width: 84px;
+  height: 78px;
+  border-radius: 16px;
+  object-fit: cover;
+  margin-left: 12px;
+}
+.full-map section div {
+  display: flex;
+  gap: 10px;
+  clear: both;
+  padding-top: 12px;
+}
+.full-map section button {
+  flex: 1;
+  height: 42px;
+  text-align: center;
+}
+.full-map section b {
+  color: var(--green);
+}
+.full-map i {
+  top: 48%;
+}
+.full-map .map-pin {
+  padding: 9px 14px;
+}
+
+.market section:has(.vanak) .link,
+.pay-guide {
+  color: var(--green);
+}
+.near-cards button {
+  background: #f4f7fa;
+  border-radius: 18px;
+  padding-bottom: 10px;
+}
+.near-cards button > img {
+  height: 106px;
+  width: 100%;
+  object-fit: cover;
+}
+.near-cards b {
+  margin: 9px 12px 0;
+}
+.near-cards small {
+  margin: 0 12px;
+}
+.near-cards em,
+.cafe-ad span {
+  color: var(--green);
+  background: white;
+}
+.cafe-ad,
+.flowers {
+  background: #07584e;
+  height: 122px;
+}
+.cafe-ad > img,
+.flowers > img {
+  width: 53%;
+  mask-image: linear-gradient(to right, #000 45%, transparent);
+  right: auto;
+}
+.malls button {
+  isolation: isolate;
+  height: 160px;
+  justify-content: end;
+  color: white;
+}
+.malls button > img {
+  height: 100%;
+}
+.malls button:before {
+  content: '';
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(transparent, #102846c9);
+  z-index: -1;
+}
+.malls small {
+  color: white;
+}
+.pay-guide {
+  padding: 12px 18px;
+  background: #e6f7f1;
+  border-radius: 18px;
+}
+.pay-guide img {
+  width: 20px;
+}
+.story-shop {
+  background: #fff1ea;
+  border-radius: 22px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.look {
+  isolation: isolate;
+  position: relative;
+  aspect-ratio: 354/268;
+  padding: 0 14px;
+  color: white;
+}
+.look > img {
+  animation: tip-in 0.35s ease;
+}
+.story-lines {
+  display: flex;
+  gap: 4px;
+}
+.story-lines button {
+  height: 30px;
+  flex: 1;
+}
+.story-lines button:before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: #ffffff65;
+  border-radius: 3px;
+}
+.story-lines button[aria-pressed='true']:before {
+  background: white;
+}
+.look .between > * {
+  background: #2c1e214d;
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+}
+.hotspot {
+  position: absolute;
+  background: white;
+  color: var(--ink);
+  font-size: 10px;
+  padding: 6px 12px;
+  box-shadow: 0 2px 6px #20100920;
+}
+.hotspot:before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--rose);
+  border-radius: 8px;
+  margin-left: 6px;
+}
+.story-shop footer {
+  padding: 14px;
+  height: 80px;
+  color: var(--rose);
+}
+.story-shop footer button:first-child {
+  flex: 1;
+  color: var(--ink);
+  font-weight: bold;
+  font-size: 13px;
+}
+.story-shop small,
+.makers + section small,
+.flowers span {
+  color: var(--rose);
+}
+.story-shop footer button + button {
+  background: white;
+  width: 36px;
+  height: 36px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 20px;
+}
+.makers img {
+  border-radius: 50%;
+  outline: 1.5px solid #dd6194;
+  outline-offset: 3px;
+  margin: 6px;
+}
+.flowers {
+  background: #ffedf3;
+  color: #7a2147;
+}
+.flowers span {
+  background: white;
+}
+.market .seller {
+  background: #f7f9fd;
+  padding: 12px;
+  border-radius: 18px;
+}
+.seller > small:last-child {
+  margin-inline-start: auto;
+  color: var(--green);
+}
+.maker-photo {
+  height: 242px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 19px;
+}
+.market textarea {
+  padding: 14px;
+  min-height: 145px;
+  background: #f4f7fb;
+  border-radius: 16px;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 2;
+}
+@media (max-height: 730px) {
+  .full-map section {
+    bottom: 8px;
+    padding: 10px;
+  }
+  .full-map section img {
+    width: 58px;
+    height: 60px;
+  }
+  .full-map .map-pin {
+    padding: 5px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buy-tip,
+  .look > img {
+    animation: none;
+  }
+}

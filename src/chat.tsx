@@ -329,6 +329,7 @@ export function Chat() {
   const merchant = support && !!route.param
   const [thread, initial] = (route.param || '').split('|')
   const key = support ? 'support-' + (merchant ? 'merchant' : 'blu') : thread
+  const shopping = thread.startsWith('shopping-')
   const messages = a.threads.find((t) => t.id === key)?.messages || []
   const [draft, write] = useState(''),
     [pending, wait] = useState(false),
@@ -346,7 +347,9 @@ export function Chat() {
             ? 'confirmCancel'
             : 'merchant'
           : 'support'
-        : ''
+        : shopping && !action
+          ? 'shoppingPrices'
+          : ''
     const { message, patch } = answer(a, q.trim(), last, action, supportKind)
     save({
       ...patch,
@@ -439,8 +442,27 @@ export function Chat() {
             <div className="orb">
               <AssistantIcon size={40} />
             </div>
-            <h1>سلام، چطور می‌تونم کمکت کنم؟</h1>
-            <Suggestions />
+            <h1>{shopping ? 'دنبال چه کالایی می‌گردی؟' : 'سلام، چطور می‌تونم کمکت کنم؟'}</h1>
+            {shopping ? (
+              <div className="prompts">
+                {[
+                  ['tech1', 'مقایسه قیمت ساعت', 'ساعت‌های هوشمند', 'ساعت'],
+                  ['gucci1', 'عینک آفتابی ری‌بن', 'مدل‌ها و قیمت‌ها', 'ری‌بن'],
+                  ['accessory7', 'لوازم جانبی موبایل', 'شارژر و کابل', 'شارژ'],
+                ].map(([img, title, sub, query]) => (
+                  <button key={title} onClick={() => send(query)}>
+                    <img alt="" src={'./shop/' + img + '.webp'} width="54" height="54" />
+                    <span className="grow">
+                      <b>{title}</b>
+                      <small>{sub}</small>
+                    </span>
+                    <Art name="prompt" />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <Suggestions />
+            )}
           </div>
         ) : (
           <>
@@ -490,7 +512,9 @@ export function Chat() {
         <input
           ref={input}
           aria-label="پیام"
-          placeholder={support ? 'پیام بنویس…' : 'از دستیار بلو بپرس...'}
+          placeholder={
+            shopping ? 'اسم یا مدل کالا رو بگو...' : support ? 'پیام بنویس…' : 'از دستیار بلو بپرس...'
+          }
           value={draft}
           maxLength={500}
           onChange={(e) => write(e.target.value)}

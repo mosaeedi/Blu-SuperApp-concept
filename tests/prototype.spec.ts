@@ -418,7 +418,7 @@ test('main shortcut grids use the latest transparent Figma artwork and spacing',
   for (const [tab, count] of [
     ['خانه', 4],
     ['کیف پول', 12],
-    ['روزمره', 12],
+    ['روزمره', 8],
   ] as const) {
     if (tab !== 'خانه') await click(p, tab)
     const icons = p.locator('.grid button > img')
@@ -453,7 +453,7 @@ test('main shortcut grids use the latest transparent Figma artwork and spacing',
       if (i % 4) expect(tiles[i - 1].x - tile.x).toBeCloseTo(92)
     }
   }
-  expect(assets.size).toBe(24)
+  expect(assets.size).toBe(20)
 })
 test('valid data and locally served assets', async ({ page: p }) => {
   const assets: Record<string, string> = JSON.parse(readFileSync('src/art.json', 'utf8'))
@@ -496,7 +496,7 @@ test('AI cards type together, overlap the action and settle without replaying on
   page: p,
 }) => {
   await login(p)
-  for (const tab of ['کیف پول', 'سرمایه', 'روزمره']) {
+  for (const tab of ['کیف پول', 'سرمایه']) {
     await click(p, tab)
     const card = p.locator('[data-tab]:not([inert]) .ai-banner')
     await card.scrollIntoViewIfNeeded()
@@ -819,5 +819,75 @@ test('slow artwork does not lose story progress when moving on immediately', asy
   await visible(p, '۸۰ بلور هدیه بگیر')
   await expect(p.locator('.elapsed')).toHaveCSS('animation-play-state', 'running')
   await click(p, 'بستن')
-  await expect(p.locator('.story-entry img:first-child')).toHaveAttribute('src', './stories/cinema-cover.webp')
+  await expect(p.locator('.story-entry img:first-child')).toHaveAttribute(
+    'src',
+    './stories/cinema-cover.webp',
+  )
+})
+
+test('Everyday has two modes, a shoppable Instagram gallery, and seller drafts', async ({ page: p }) => {
+  await login(p)
+  await click(p, 'روزمره')
+  await expect(p.locator('.shop-tabs button')).toHaveCount(2)
+  await match(p, 'خرید از اینستاگرام')
+  await click(p, 'مکث')
+  await click(p, 'عکس بعدی')
+  await click(p, 'کیف زیتونی')
+  await click(p, 'جاکارتی')
+  await click(p, 'آماده کردن پیام')
+  await expect(p.getByLabel('متن پیام')).toHaveValue(/جاکارتی/)
+  await p.getByLabel('متن پیام').fill('')
+  await expect(button(p, 'کپی پیام')).toBeDisabled()
+  await click(p, 'برگشت به گالری')
+  await click(p, 'بازگشت')
+  await click(p, 'حضوری')
+  await click(p, 'نقشه کامل')
+  await click(p, 'گل بهار')
+  await visible(p, 'خیابان برزیل')
+  await click(p, 'فروشگاه بعدی')
+  await visible(p, 'ملاصدرا، مرکز خرید ونک')
+  await click(p, 'راهنمای پرداخت')
+  await visible(p, 'بارکد پرداخت')
+  await click(p, 'برگشت به خرید حضوری')
+  await click(p, 'بستن')
+  await expect(button(p, 'حضوری')).toHaveAttribute('aria-pressed', 'true')
+})
+test('Everyday trainer appears on scroll, goes straight to chat, and stays dismissed on return', async ({
+  page: p,
+}) => {
+  await login(p)
+  await click(p, 'روزمره')
+  await expect(p.locator('.ai-banner,.buy-tip')).toHaveCount(0)
+  await click(p, 'Oakley')
+  await visible(p, 'Sutro')
+  await p.locator('.primary-page').evaluate((n) => (n.scrollTop = 510))
+  await match(p, 'قیمت‌ها رو برات')
+  await visible(p, 'دنبال چه کالایی')
+  await say(p, 'ساعت')
+  await visible(p, 'ساعت هوشمند ورزشی')
+  await click(p, 'بازگشت')
+  await visible(p, 'Sutro')
+  await p.locator('.primary-page').evaluate((n) => (n.scrollTop = 620))
+  await p.waitForTimeout(900)
+  await expect(p.locator('.buy-tip')).toHaveCount(0)
+})
+test('Everyday trainer closes manually or after eight seconds and store filters open Digikala', async ({
+  page: p,
+}) => {
+  await login(p)
+  for (const manual of [true, false]) {
+    await click(p, 'روزمره')
+    await p.locator('.market-search').waitFor()
+    await p.waitForTimeout(500)
+    await p.locator('.primary-page').evaluate((n) => (n.scrollTop = 450))
+    await expect(p.locator('.buy-tip')).toBeVisible()
+    if (manual) await click(p, 'بستن راهنما')
+    await expect(p.locator('.buy-tip')).toHaveCount(0, { timeout: 9500 })
+    if (manual) await click(p, 'خانه')
+  }
+  await click(p, 'دیجیتال')
+  await match(p, 'دیجی‌کالا')
+  await click(p, 'پوشیدنی')
+  await match(p, 'ساعت هوشمند ورزشی')
+  await visible(p, '۱٬۷۰۰٬۰۰۰ ریال')
 })

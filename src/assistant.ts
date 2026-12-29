@@ -1,3 +1,4 @@
+import { catalog, normalize, productText } from './catalog'
 import {
   data,
   fee,
@@ -122,6 +123,36 @@ export function answer(a: Account, q: string, previous?: Message, action?: strin
           : 25000000
         : n || previous?.amount || 50000000
   switch (kind) {
+    case 'shoppingPrices': {
+      const query = normalize(s).replace('ویفرر', 'wayfarer')
+      const words = s
+        .split(/\s+/)
+        .map(normalize)
+        .filter((w) => w.length >= 3)
+      const hits = catalog
+        .map((p) => {
+          const key = normalize(productText(p))
+          return {
+            p,
+            score: key.includes(query)
+              ? 100
+              : words.filter((w) => key.includes(w.replace('ویفرر', 'wayfarer'))).length,
+          }
+        })
+        .filter((x) => x.score)
+        .sort((a, b) => b.score - a.score || a.p.price - b.p.price)
+        .slice(0, 4)
+      response = hits.length
+        ? 'این گزینه‌ها رو بین کالاهای روزمره پیدا کردم. قیمت‌ها به تومانه.'
+        : 'برای این کالا قیمتی توی روزمره پیدا نکردم. می‌تونی فهرست فروشگاه‌ها رو ببینی.'
+      actions = hits.map(({ p }) => [
+        p.title,
+        'open:product:' + p.title,
+        p.vendor + ' · ' + number(p.price / 10) + ' تومان',
+      ])
+      actions.push(['همهٔ فروشگاه‌ها', 'go:shop:directory'])
+      break
+    }
     case 'mix':
       response = 'ارزش سبدت ' + money(total) + 'ه. بیشترین سهم رو صندوق طلا داره.'
       actions = [profit, compare, impact]

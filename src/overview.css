@@ -273,46 +273,8 @@
   box-shadow: 0 1px 3px #124d9421;
 }
 
-.brands img[src$='kalana.webp'] {
-  background: #87bd45;
-  object-fit: cover;
-}
-.brands img[src$='jeans.webp'] {
-  background: #043874;
-  object-fit: cover;
-}
-.brands img[src$='lamiz.webp'] {
-  height: 74px;
-  width: 74px;
-  background: black;
-  object-fit: fill;
-  position: absolute;
-  top: -10px;
-}
-.lamiz-logo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 80px;
-  height: 56px;
-  border-radius: 18px;
-  background: black;
-  margin-bottom: 6px;
-}
-.lamiz-logo span {
-  position: relative;
-  display: block;
-  width: 74px;
-  height: 31px;
-  overflow: hidden;
-}
-.brands img[src$='azki.webp'] {
-  background: #008fff;
-}
 .grid em,
-.bento em,
-.products em,
-.brands em {
+.bento em {
   position: absolute;
   background: #fd778f;
   color: white;
@@ -597,11 +559,6 @@
   top: -80px;
   transform: rotate(180deg);
 }
-.wash.shopping {
-  left: -50px;
-  top: -60.5px;
-  transform: rotate(180deg);
-}
 .wash.left-wash {
   left: -149.4px;
   top: 99.6px;
@@ -615,8 +572,7 @@
 .tx-list .row > img {
   background: #f1f5fe;
 }
-[data-tab='invest'] .content,
-[data-tab='everyday'] .content {
+[data-tab='invest'] .content {
   gap: 20px;
 }
 .portfolio {
@@ -778,75 +734,6 @@
 [data-tab='everyday'] .content > .row > img:first-child {
   width: 38px;
   height: 38px;
-}
-[data-tab='everyday'] .promo {
-  background: linear-gradient(73deg, #def2ee 12%, #eff9f7 74%, white);
-  height: 116px;
-}
-[data-tab='everyday'] .promo small {
-  font-size: 10.5px;
-}
-[data-tab='everyday'] .promo strong {
-  background: #135d57;
-}
-.products button {
-  display: flex;
-  position: relative;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 3px 6px;
-  align-items: center;
-  padding: 11px 6px 14px;
-  border-radius: 20px;
-  box-shadow: 0 6px 14px #1a355707;
-  font-size: 11px;
-}
-.products b {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-}
-.products em,
-.brands em {
-  position: static;
-  background: #2b3547;
-}
-.products span {
-  background: #ebf4ff;
-  color: #2b66e8;
-  font-size: 9px;
-  padding: 1px 8px;
-  border-radius: 10px;
-}
-.products img {
-  width: 146px;
-  height: 88px;
-  padding: 12px;
-  background: #f8fafc;
-  margin: 5px 0;
-  border-radius: 14px;
-}
-.brands {
-  display: grid;
-  grid-template-columns: repeat(4, 80px);
-  gap: 11px;
-}
-.brands button {
-  position: relative;
-  text-align: center;
-  font-size: 11px;
-}
-.brands img {
-  width: 80px;
-  height: 56px;
-  border-radius: 18px;
-  margin-bottom: 6px;
-  object-fit: contain;
-}
-.brands em {
-  position: absolute;
-  left: 0;
-  top: -3px;
 }
 .empty {
   text-align: center;

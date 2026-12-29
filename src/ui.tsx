@@ -3,6 +3,7 @@ import { art, data, digits, memberTier, number, type Icon, type Account, type En
 export const tabs = ['home', 'everyday', 'invest', 'wallet'] as const
 export type Page =
   | (typeof tabs)[number]
+  | 'shop'
   | 'profile'
   | 'inbox'
   | 'announcement'
@@ -222,7 +223,7 @@ export function useSwipe(change: (dir: number) => void) {
 }
 export function Dock() {
   const { route, go, bank, ask } = useApp()
-  const activeTab = tabs.findIndex((tab) => tab === route.page)
+  const activeTab = tabs.findIndex((tab) => tab === (route.page === 'shop' ? 'everyday' : route.page))
   return (
     <nav className="dock">
       <Art name="dockShade" className="dock-shade" />

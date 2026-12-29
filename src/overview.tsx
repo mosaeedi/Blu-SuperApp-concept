@@ -1,3 +1,4 @@
+import { Everyday } from './everyday'
 import { ClubEntry } from './stories'
 import { unreadAnnouncements } from './announcements'
 import { Banner } from './banner'
@@ -37,7 +38,7 @@ export const labels: Record<string, string> = {
   store: 'فروشگاه',
   insurance: 'بیمه',
   car: 'خودرو',
-  travel: 'گردشگری',
+  travel: 'گشت و گذار',
   grocery: 'سوپرمارکت',
   health: 'سلامت',
   moreShop: 'بیشتر',
@@ -52,7 +53,7 @@ export const daily = ['utility', 'store', 'insurance', 'car', 'travel', 'grocery
 export function warmTabArt(services: string[]) {
   const names = [
     ...daily, ...services, 'phone', 'laptop', 'camera', 'console', 'b', 'topup', 'transfer', 'card',
-    'home', 'everydayOn', 'investOn', 'bMini', 'nearby', 'pie', 'goldPlot', 'cardGlow', 'logo',
+    'home', 'everydayOn', 'investOn', 'bMini', 'pie', 'goldPlot', 'cardGlow', 'logo',
   ]
   for (const url of new Set(names.map((name) => art[name as Icon]))) {
     if (!url) continue
@@ -142,7 +143,7 @@ export function Overview({
               </>
             )}
             {tab === 'invest' && <Art name="investGlow" className="wash investing" />}
-            {tab === 'everyday' && <Art name="shopGlow" className="wash shopping" />}
+
           </div>
         ))}
       </div>
@@ -616,113 +617,5 @@ function HistoryPlot({ index }: { index: number }) {
         strokeDasharray="330 600"
       />
     </svg>
-  )
-}
-function Everyday() {
-  const { go, open } = useApp()
-  const [search, query] = useState('')
-  const match = (s: string) => s.toLowerCase().includes(search.trim().toLowerCase())
-  const products = data.products.filter((p) => match(p.title + p.type)),
-    stores = data.stores.filter((s) => match(s.title))
-  return (
-    <div className="content">
-      <div className="search-bar">
-        <label className="search">
-          <Art name="search" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => query(e.target.value)}
-            placeholder="جست‌وجوی کالا یا فروشگاه..."
-          />
-        </label>
-        <button onClick={() => open('scan')}>
-          <Art name="scan" />
-          بارکد
-        </button>
-      </div>
-      {!search && (
-        <>
-          <Grid items={daily} badges={{ insurance: 'جدید', travel: 'جدید' }} />
-          <Row
-            title="خریدهای من"
-            icon="shopping"
-            sub="پیگیری سفارش‌ها و دیدن رسید خرید"
-            end={<Art name="purchaseArrow" />}
-            onClick={() => go('activity', 'shopping')}
-          />
-          <button className="promo" onClick={() => open('stores')}>
-            <span>
-              <b>فروشگاه‌های نزدیک</b>
-              <small>خرید حضوری با برگشت پول از فروشگاه‌های منتخب</small>
-              <strong>
-                دیدن فروشگاه‌ها <Art name="cta" />
-              </strong>
-            </span>
-            <Art name="nearby" size={84} />
-          </button>
-          <div>
-            <Title link="مشاهده همه" onClick={() => open('catalog')}>
-              کالای دیجیتال
-            </Title>
-            <Grid
-              items={['phone', 'laptop', 'camera', 'console']}
-              badges={{ console: '۱۲٪', laptop: '۴ قسط', phone: '۱۰٪' }}
-            />
-          </div>
-          <Banner
-            title="دنبال بهترین پیشنهاد ها هستی؟"
-            body="بهم بگو چی میخوای و من برات بهترین قیمت و آفر هارو پیدا میکنم."
-            cta="شروع جستجو با دستیار خرید"
-            question="کدوم پیشنهاد بلومارکت برگشت پول بیشتری داره؟"
-          />
-        </>
-      )}
-      {products.length > 0 && (
-        <div>
-          <Title link="فروشگاه" onClick={() => open('catalog')}>
-            خرید از بلو
-          </Title>
-          <div className="duo products">
-            {products.slice(0, search ? 4 : 2).map((p) => (
-              <button key={p.title} onClick={() => open('product', p.title)}>
-                <span>۴ قسط</span>
-                <em>{number(p.rate)}٪ برگشت پول</em>
-                <Art name={p.icon} />
-                {p.title}
-                <b>{money(p.price)}</b>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-      {stores.length > 0 && (
-        <div>
-          <Title link="همه برندها" onClick={() => open('stores')}>
-            جایزه خرید
-          </Title>
-          <div className="brands">
-            {stores.map((s) => (
-              <button onClick={() => open('storeInfo', s.title)} key={s.title}>
-                {s.icon === 'lamiz' ? (
-                  <span className="lamiz-logo">
-                    <span>
-                      <Art name={s.icon} />
-                    </span>
-                  </span>
-                ) : (
-                  <Art name={s.icon} />
-                )}
-                <em>{number(s.rate)}٪</em>
-                {s.title}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-      {!products.length && !stores.length && (
-        <p className="empty">کالا یا فروشگاهی با این نام پیدا نشد.</p>
-      )}
-    </div>
   )
 }

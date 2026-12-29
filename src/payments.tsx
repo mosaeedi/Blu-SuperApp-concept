@@ -1,3 +1,4 @@
+import { catalog, cashback } from './catalog'
 import { AttachExamples } from './chat'
 import { useState } from 'react'
 import { data, digits, fa, fee, number, money, share, type Entry } from './model'
@@ -187,7 +188,7 @@ const services: Record<string, [string, number, string]> = {
 }
 function Payment({ kind, value }: Sheet) {
   const { a, bank, pay } = useApp()
-  const product = data.products.find((p) => p.title === value)
+  const product = kind === 'product' ? catalog.find((p) => p.title === value) : undefined
   const f = data.funds[Number(value)]
   const service = services[kind]
   const [amount, change] = useState(product?.price || service?.[1] || (kind === 'bill' ? 850000 : 0))
@@ -215,11 +216,11 @@ function Payment({ kind, value }: Sheet) {
           junior: 'واریز به حساب شایان',
         } as Record<string, string>
       )[kind]
-  const cash = product ? Math.round((product.price * product.rate) / 100) : 0
+  const cash = product ? cashback(product) : 0
   const entry: Entry = {
     title,
     amount: topup ? amount : -total,
-    detail: service?.[2] || destination || (product ? 'بلومارکت' : data.accounts[source].title),
+    detail: service?.[2] || destination || (product ? product.vendor : data.accounts[source].title),
     category: kind === 'fundBuy' ? 'invest' : product || service ? 'shopping' : 'payment',
     icon: product?.icon || (service && kind) || f?.icon || kind,
     account: source,
@@ -260,8 +261,12 @@ function Payment({ kind, value }: Sheet) {
         <>
           {product && (
             <>
-              <Art name={product.icon} className="product-art" />
-              <Pair label="برگشت پول پس از تحویل">{money(cash)}</Pair>
+              {product.photo ? (
+                <img className="product-art" alt="" src={'./shop/' + product.photo + '.webp'} />
+              ) : (
+                <Art name={product.icon} className="product-art" />
+              )}
+              {cash > 0 && <Pair label="برگشت پول پس از تحویل">{money(cash)}</Pair>}
             </>
           )}
           {service && <Row title={service[0]} icon={kind} sub={service[2]} />}
